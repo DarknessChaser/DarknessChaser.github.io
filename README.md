@@ -52,3 +52,11 @@ category: 技术文档
 ## 部署
 
 GitHub Actions（`.github/workflows/deploy.yml`）：push 到 `master` 自动构建并部署到 GitHub Pages。
+
+## 兼容性说明
+
+本站曾从 Jekyll（Hux Blog）迁移至 Astro，因此沿用了原有的文章路径（`/YYYY/MM/DD/<slug>/`）与分页结构（`/page/N/`），并保留了以下面向外部链接与老访客的兼容入口：
+
+- `public/about.html`、`public/tags.html` — 旧页面地址重定向至 `/about/` 与 `/posts/`（支持将 `#tag` 锚点转发为 `?tag=`）
+- `src/pages/feed.xml.ts` — `/feed.xml` 别名，复用 `/rss.xml` 供老 RSS 订阅器继续拉取
+- `public/sw.js` — 旧 Service Worker 退役脚本，用于清除旧版残留缓存并自注销
