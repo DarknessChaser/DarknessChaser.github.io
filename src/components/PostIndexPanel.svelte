@@ -106,7 +106,7 @@ function formatTag(tagList: string[]) {
     {#each groups as group}
         <div>
             <div class="flex flex-row w-full items-center h-[3.75rem]">
-                <div class="w-[15%] md:w-[10%] transition text-2xl font-bold text-right text-75">
+                <div class="w-[15%] md:w-[10%] transition text-2xl font-bold text-right text-75 tabular-nums">
                     {group.year}
                 </div>
                 <div class="w-[15%] md:w-[10%]">
@@ -115,7 +115,7 @@ function formatTag(tagList: string[]) {
                   -outline-offset-[2px] z-50 outline-3"
                     ></div>
                 </div>
-                <div class="w-[70%] md:w-[80%] transition text-left text-50">
+                <div class="w-[70%] md:w-[80%] transition text-left text-50 tabular-nums">
                     {group.posts.length} {i18n(group.posts.length === 1 ? I18nKey.postCount : I18nKey.postsCount)}
                 </div>
             </div>
@@ -128,7 +128,7 @@ function formatTag(tagList: string[]) {
                 >
                     <div class="flex flex-row justify-start items-center h-full">
                         <!-- date -->
-                        <div class="w-[15%] md:w-[10%] transition text-sm text-right text-50">
+                        <div class="w-[15%] md:w-[10%] transition text-sm text-right text-50 tabular-nums">
                             {formatDate(post.data.published)}
                         </div>
 
