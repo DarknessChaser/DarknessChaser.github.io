@@ -20,6 +20,7 @@ Node 版本由 Volta 固定在 22（见 package.json 的 `volta` 字段）。
 - `src/content/spec/about.md` — 关于页
 - `src/config.ts` — 站点标题、导航、侧栏资料、主题色
 - `src/assets/images` — 页面模板用到的图片（banner、头像），构建时走 Astro 图片优化
+- `design/` — 我自己之前准备的设计素材（背景图、头像原图），留作备用；不参与构建，也不会出现在线上站点
 - `public/favicon` — 明/暗两套「黑」字 favicon
 
 ## 写新文章
@@ -62,5 +63,3 @@ GitHub Actions（`.github/workflows/deploy.yml`）：每个 PR 都会跑 `pnpm c
 - `public/about.html`、`public/tags.html` — 旧页面地址重定向至 `/about/` 与 `/posts/`（支持将 `#tag` 锚点转发为 `?tag=`）
 - `src/pages/feed.xml.ts` — `/feed.xml` 别名，复用 `/rss.xml` 供老 RSS 订阅器继续拉取
 - `public/sw.js` — 旧 Service Worker 退役脚本，用于清除旧版残留缓存并自注销
-
-旧版设计素材（`design/` 目录下的背景图和头像原图）已移出仓库，需要时可从历史提交取回：`git checkout 2b1fa56 -- design`。
