@@ -1,8 +1,8 @@
 import { PWA_OFFLINE_URL, PWA_PAGES_CACHE } from "@constants/pwa";
 
 const POST_PATH_RE = /^\/(\d{4})\/(\d{2})\/(\d{2})\/(.+?)\/?$/;
-// Legacy post URLs are meta-refresh pages generated from Astro's `redirects`;
-// they match POST_PATH_RE and get cached when visited, but aren't posts.
+// 旧文章 URL 对应 Astro `redirects` 生成的 meta refresh 页面；
+// 这些页面符合 POST_PATH_RE，访问时会被缓存，但并不是文章。
 const REDIRECT_PAGE_RE = /<meta\s+http-equiv="refresh"/i;
 
 interface CachedPostItem {
@@ -40,8 +40,8 @@ export async function initOfflinePage(): Promise<void> {
 	const retryBtn = document.getElementById("offline-retry-btn");
 	if (!section || !listEl) return;
 
-	// Clear Swup's in-memory cache so returning online won't serve this fallback
-	// under the URL that failed while offline.
+	// 清除 Swup 的内存缓存，避免恢复联网后仍在此前离线失败的 URL 下
+	// 返回这个回退页面。
 	clearSwupCache();
 
 	if (retryBtn && !retryBtn.dataset.bound) {
@@ -86,7 +86,7 @@ export async function initOfflinePage(): Promise<void> {
 					title = extractTitle(html, title, suffix);
 				}
 			} catch {
-				// Keep decoded slug fallback if response text cannot be read.
+				// 如果无法读取响应文本，则保留解码后的 slug 作为回退标题。
 			}
 			posts.push({ path, date, title });
 		}
@@ -132,6 +132,6 @@ export async function initOfflinePage(): Promise<void> {
 		}
 		listEl.appendChild(frag);
 	} catch {
-		// Leave the default empty state if Cache Storage is unavailable.
+		// Cache Storage 不可用时保留默认的空状态。
 	}
 }

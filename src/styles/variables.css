@@ -1,7 +1,7 @@
-/* Theme custom properties.
+/* 主题自定义属性。
  *
- * :root holds the light-mode values; :root.dark overrides the ones that change
- * in dark mode. --hue is set at runtime from the theme colour picker.
+ * :root 存放浅色模式的值；:root.dark 会覆盖深色模式下发生变化的值。
+ * --hue 在运行时由主题颜色选择器设置。
  */
 :root {
     --radius-large: 1rem;

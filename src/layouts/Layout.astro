@@ -28,10 +28,8 @@ import { profileConfig, siteConfig } from "@/config";
 import type { Favicon } from "@/types/config";
 import "katex/dist/katex.css";
 
-// Global styles. Imported through a single entry point so the cascade order is
-// deterministic: these stylesheets used to reach the bundle by accident through
-// ImageWrapper's "src/**" image glob, and the order they were applied in
-// depended on module loading.
+// 全局样式通过单一入口导入，以确保层叠顺序稳定。此前这些样式表意外地通过
+// ImageWrapper 的 "src/**" 图片 glob 进入打包结果，应用顺序取决于模块加载顺序。
 import "@/styles/app.css";
 
 interface Props {
@@ -44,19 +42,19 @@ interface Props {
 
 let { title, banner, description, lang, setOGTypeArticle } = Astro.props;
 
-// apply a class to the body element to decide the height of the banner, only used for initial page load
-// Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
-// so use Swup hooks instead to change the height immediately when a link is clicked
+// 给 body 添加 class 以确定横幅高度；此方式仅用于首次加载页面。
+// Swup 会在页面转场结束后才更新 body，因此横幅高度变化会有延迟。
+// 所以改用 Swup 钩子，在点击链接时立即更新横幅高度。
 const isHomePage = pathsEqual(Astro.url.pathname, url("/"));
 
-// defines global css variables
-// why doing this in Layout instead of GlobalStyles: https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
+// 定义全局 CSS 变量。
+// 在 Layout 中而不是 GlobalStyles 中执行的原因：https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
 const configHue = siteConfig.themeColor.hue;
 if (!banner || typeof banner !== "string" || banner.trim() === "") {
 	banner = siteConfig.banner.src;
 }
 
-// TODO don't use post cover as banner for now
+// TODO：暂时不要使用文章封面作为横幅。
 banner = siteConfig.banner.src;
 
 const enableBanner = siteConfig.banner.enable;
@@ -130,9 +128,9 @@ const bannerOffset =
 		))}
 		<link rel="apple-touch-icon" sizes="180x180" href={url('/apple-touch-icon.png')} />
 
-		<!-- Set the theme before the page is rendered to avoid a flash -->
+		<!-- 在页面渲染前设置主题，避免出现闪烁 -->
 		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue, PAGE_BG_LIGHT_L, PAGE_BG_LIGHT_C, PAGE_BG_DARK_L, PAGE_BG_DARK_C}}>
-			// Load the theme from local storage
+			// 从本地存储读取主题
 			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
 			let isDark = false;
 			switch (theme) {
@@ -154,11 +152,11 @@ const bannerOffset =
 					}
 			}
 
-			// Load the hue from local storage
+			// 从本地存储读取色相
 			const hue = Number.parseInt(localStorage.getItem('hue') || String(configHue), 10);
 			document.documentElement.style.setProperty('--hue', String(hue));
 
-			// Sync <meta name="theme-color"> before first paint to match --page-bg
+			// 在首次绘制前同步 <meta name="theme-color">，使其与 --page-bg 保持一致
 			const themeMeta = document.getElementById('theme-color-meta');
 			if (themeMeta) {
 				const l = isDark ? PAGE_BG_DARK_L : PAGE_BG_LIGHT_L;
@@ -184,7 +182,7 @@ const bannerOffset =
 				);
 			}
 
-			// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
+			// 计算 --banner-height-extend；该值必须是 4 的倍数，避免文字模糊
 			let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
 			offset = offset - offset % 4;
 			document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
@@ -192,7 +190,7 @@ const bannerOffset =
 		<style define:vars={{
 			configHue,
 			'page-width': `${PAGE_WIDTH}rem`,
-		}}></style>  <!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why -->
+		}}></style>  <!-- 定义全局 CSS 变量。它会应用到 <html>、<body> 和其他一些元素上，原因暂时不明 -->
 
 
 		<slot name="head"></slot>
@@ -207,7 +205,7 @@ const bannerOffset =
 		<slot />
 		<PwaUpdateToast></PwaUpdateToast>
 
-		<!-- increase the page height during page transition to prevent the scrolling animation from jumping -->
+		<!-- 页面转场期间增加页面高度，避免滚动动画跳动 -->
 		<div id="page-height-extend" class="hidden h-[300vh]"></div>
 	</body>
 </html>

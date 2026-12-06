@@ -52,9 +52,8 @@ function applyFilters(posts: PostForList[], filters: Filters): PostForList[] {
 	return filtered;
 }
 
-// Front matter dates are UTC midnights, so read them in UTC as well; otherwise
-// the build machine and the visitor's timezone could disagree about a post's
-// year (and the SSR markup would not match the hydrated markup).
+// Front matter 中的日期是 UTC 零点，因此这里也按 UTC 读取；否则构建机器与访客
+// 的时区可能会算出不同的文章年份，导致 SSR 标记与水合后的标记不一致。
 function groupByYear(posts: PostForList[]): Group[] {
 	const grouped = new Map<number, PostForList[]>();
 
@@ -73,9 +72,8 @@ function groupByYear(posts: PostForList[]): Group[] {
 	);
 }
 
-// Render the complete archive at build time so the page works without JS and
-// crawlers can see every post; the query string only narrows it down once the
-// island hydrates.
+// 在构建时渲染完整归档，让页面在没有 JS 时也能正常使用，并让爬虫看到所有文章；
+// 只有在 island 水合后，才会根据查询字符串筛选内容。
 let groups = groupByYear(sortedPosts);
 
 onMount(() => {
@@ -126,12 +124,12 @@ function formatTag(tagList: string[]) {
                         class="group btn-plain !block h-10 w-full rounded-lg hover:text-[initial]"
                 >
                     <div class="flex flex-row justify-start items-center h-full">
-                        <!-- date -->
+                        <!-- 日期 -->
                         <div class="w-[15%] md:w-[10%] transition text-sm text-right text-50 tabular-nums">
                             {formatDate(post.data.published)}
                         </div>
 
-                        <!-- dot and line -->
+                        <!-- 圆点和连线 -->
                         <div class="w-[15%] md:w-[10%] relative dash-line h-full flex items-center">
                             <div
                                     class="transition-all mx-auto w-1 h-1 rounded group-hover:h-5
@@ -143,7 +141,7 @@ function formatTag(tagList: string[]) {
                             ></div>
                         </div>
 
-                        <!-- post title -->
+                        <!-- 文章标题 -->
                         <div
                                 class="w-[70%] md:max-w-[65%] md:w-[65%] text-left font-bold
                      group-hover:translate-x-1 transition-all group-hover:text-[var(--primary)]
@@ -152,7 +150,7 @@ function formatTag(tagList: string[]) {
                             {post.data.title}
                         </div>
 
-                        <!-- tag list -->
+                        <!-- 标签列表 -->
                         <div
                                 class="hidden md:block md:w-[15%] text-left text-sm transition
                      whitespace-nowrap overflow-ellipsis overflow-hidden text-30"

@@ -9,11 +9,11 @@ export type AdmonitionType =
 	| "warning";
 
 /**
- * Creates an admonition component.
+ * 创建提示框组件。
  *
- * @param properties - The directive's attributes.
- * @param children - The children elements of the component.
- * @param type - The admonition type.
+ * @param properties - 指令属性。
+ * @param children - 组件的子元素。
+ * @param type - 提示框类型。
  */
 export function AdmonitionComponent(
 	properties: Properties,
@@ -30,9 +30,9 @@ export function AdmonitionComponent(
 	let label: Element | null = null;
 	let body = children;
 	if (properties?.["has-directive-label"]) {
-		label = children[0] as Element; // The first child is the label
+		label = children[0] as Element; // 第一个子元素作为标签
 		body = children.slice(1);
-		label.tagName = "div"; // Change the tag <p> to <div>
+		label.tagName = "div"; // 将标签从 <p> 改为 <div>
 	}
 
 	return h("blockquote", { class: `admonition bdm-${type}` }, [

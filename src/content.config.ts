@@ -1,8 +1,8 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-// IMPORTANT: generateId keeps the file path EXACTLY as-is (case, CJK chars,
-// punctuation) so post URLs match the directory structure directly:
+// 重要：generateId 会原样保留文件路径（大小写、中文字符和标点），
+// 因此文章 URL 会直接对应目录结构：
 // /YYYY/MM/DD/<filename-slug>/
 const postsCollection = defineCollection({
 	loader: glob({

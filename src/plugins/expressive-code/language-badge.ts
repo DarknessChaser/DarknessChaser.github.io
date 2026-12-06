@@ -1,5 +1,5 @@
 /**
- * Based on the discussion at https://github.com/expressive-code/expressive-code/issues/153#issuecomment-2282218684
+ * 实现思路参考了此讨论：https://github.com/expressive-code/expressive-code/issues/153#issuecomment-2282218684
  */
 import { definePlugin } from "@expressive-code/core";
 

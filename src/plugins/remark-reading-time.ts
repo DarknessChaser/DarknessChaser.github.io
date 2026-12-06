@@ -1,5 +1,5 @@
 import type { Root } from "mdast";
-// biome-ignore lint/suspicious/noShadowRestrictedNames: <toString from mdast-util-to-string>
+// biome-ignore lint/suspicious/noShadowRestrictedNames: <名称来自 mdast-util-to-string 的 toString>
 import { toString } from "mdast-util-to-string";
 import getReadingTime from "reading-time";
 

@@ -10,14 +10,13 @@ const parser = new MarkdownIt();
 
 function stripInvalidXmlChars(str: string): string {
 	return str.replace(
-		// biome-ignore lint/suspicious/noControlCharactersInRegex: https://www.w3.org/TR/xml/#charsets
+		// biome-ignore lint/suspicious/noControlCharactersInRegex: XML 字符范围定义见 https://www.w3.org/TR/xml/#charsets
 		/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFDD0-\uFDEF\uFFFE\uFFFF]/g,
 		"",
 	);
 }
 
-// Fall back to the first paragraph of the rendered body as plain text when a
-// post omits an explicit description, so feed items are never blank.
+// 文章未提供简介时，回退使用渲染后正文的首段纯文本，避免订阅源条目简介为空。
 function firstParagraphText(html: string): string {
 	const paragraph = html.match(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/i);
 	if (!paragraph) return "";

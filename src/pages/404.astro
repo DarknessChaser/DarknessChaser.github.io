@@ -4,8 +4,8 @@ import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { url } from "@utils/url-utils";
 
-// GitHub Pages serves this as /404.html for every unknown path, so it is a
-// normal static page rather than a route.
+// 对于所有未知路径，GitHub Pages 都会将此页面作为 /404.html 返回，
+// 因此它是普通的静态页面，而不是路由。
 const title = i18n(I18nKey.notFound);
 const description = i18n(I18nKey.notFoundDescription);
 ---

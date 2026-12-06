@@ -1,18 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// Jekyll 3 built the old site's post URLs (/:year/:month/:day/:title/) by
-// running each filename through Utils.slugify(mode: "pretty", cased: true):
-// every run of characters outside this set became "-", then a leading or
-// trailing "-" was dropped. Posts whose filenames contain spaces or full-width
-// punctuation therefore had different URLs on the old site.
+// Jekyll 3 会将文件名传入 Utils.slugify(mode: "pretty", cased: true)，
+// 以此生成旧站的文章 URL（/:year/:month/:day/:title/）：
+// 不属于以下字符集的连续字符会被替换为 "-"，随后移除开头或结尾的 "-"。
+// 因此，文件名中包含空格或全角标点的文章在旧站上使用了不同的 URL。
 const JEKYLL_PRETTY_DISALLOWED = /[^\p{M}\p{L}\p{Nd}._~!$&'()+,;=@]+/gu;
 
 export function jekyllSlug(name: string): string {
 	return name.replace(JEKYLL_PRETTY_DISALLOWED, "-").replace(/^-|-$/g, "");
 }
 
-// Post URLs used by this Astro site before the posts were renamed.
+// 文章重命名前，此 Astro 网站使用的 URL。
 const renamedPosts: Record<string, string> = {
 	"2018/04/12/快速搭建私有网盘！Caddy+AriaNG+Aria2配置HTTPS离线下载网盘 ":
 		"2018/04/12/快速搭建私有网盘！Caddy+AriaNG+Aria2配置HTTPS离线下载网盘",
@@ -21,9 +20,8 @@ const renamedPosts: Record<string, string> = {
 };
 
 /**
- * Redirects from every legacy post URL that differs from the post's current
- * URL, for Astro's `redirects` option. Post ids are their path under postsDir
- * without the extension, matching src/content.config.ts.
+ * 生成所有与文章当前 URL 不同的旧文章 URL 重定向，供 Astro 的 `redirects` 选项使用。
+ * 文章 id 是 postsDir 下去掉扩展名后的路径，与 src/content.config.ts 中的配置一致。
  */
 export function legacyPostRedirects(postsDir: string): Record<string, string> {
 	const ids = fs

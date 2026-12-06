@@ -14,9 +14,8 @@ import type { LIGHT_DARK_MODE } from "@/types/config";
 
 const seq: LIGHT_DARK_MODE[] = [LIGHT_MODE, DARK_MODE, AUTO_MODE];
 
-// Astro mounts this component as an island (client:only="svelte"), and a
-// runes-mode component without declared props would be typed as accepting no
-// attributes at all, which makes the client:only directive a type error.
+// Astro 会将此组件作为 island（client:only="svelte"）挂载；在 runes 模式下，
+// 未声明 props 的组件会被类型检查为不接受任何属性，从而导致 client:only 指令报错。
 interface Props extends AstroClientDirectives {
 	class?: string;
 }
@@ -67,7 +66,7 @@ function hidePanel() {
 }
 </script>
 
-<!-- z-50 make the panel higher than other float panels -->
+<!-- z-50 使面板层级高于其他浮动面板 -->
 <div class="relative z-50 {className}" role="menu" tabindex="-1" onmouseleave={hidePanel}>
     <button aria-label="Light/Dark Mode" role="menuitem" class="relative btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="scheme-switch" onclick={toggleScheme} onmouseenter={showPanel}>
         <div class="absolute" class:opacity-0={mode !== LIGHT_MODE}>

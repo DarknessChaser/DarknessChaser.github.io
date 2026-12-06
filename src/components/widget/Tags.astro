@@ -9,9 +9,8 @@ import WidgetLayout from "./WidgetLayout.astro";
 
 const allTags = await getTagList();
 
-// There are ~240 distinct tags across ~105 posts and most of them are used
-// exactly once, so the sidebar only surfaces the most used ones. Everything
-// else is still reachable through search and the tag badges on each post.
+// 约 105 篇文章中共有约 240 个不同标签，其中大多数只出现一次，
+// 因此侧边栏只展示使用频率最高的标签。其他标签仍可通过搜索和文章上的标签徽标访问。
 const TAG_LIMIT = 20;
 const COLLAPSE_THRESHOLD = 10;
 const COLLAPSED_HEIGHT = "7.5rem";

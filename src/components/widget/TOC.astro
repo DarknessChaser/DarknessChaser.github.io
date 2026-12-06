@@ -15,7 +15,7 @@ for (const heading of headings) {
 }
 
 const className = Astro.props.class;
-// Post URLs live at the site root: /YYYY/MM/DD/<title>/
+// 文章 URL 位于网站根目录下：/YYYY/MM/DD/<title>/
 const isPostsRoute = /\/\d{4}\/\d{2}\/\d{2}\//.test(Astro.url.pathname);
 
 const removeTailingHash = (text: string) => {
@@ -124,9 +124,8 @@ class TableOfContents extends HTMLElement {
     };
 
     scrollToActiveHeading = () => {
-        // If the TOC widget can accommodate both the topmost
-        // and bottommost items, scroll to the topmost item. 
-        // Otherwise, scroll to the bottommost one.
+        // 如果目录组件能同时容纳最上方和最下方的条目，就滚动到最上方的条目；
+        // 否则滚动到最下方的条目。
 
         if (this.anchorNavTarget || !this.tocEl) return;
         const activeHeading =
@@ -201,7 +200,7 @@ class TableOfContents extends HTMLElement {
     };
 
     connectedCallback() {
-        // wait for the onload animation to finish, which makes the `getBoundingClientRect` return correct values
+        // 等待 onload 动画结束，以确保 `getBoundingClientRect` 返回正确的值。
         const element = document.querySelector('.prose');
         if (element) {
             element.addEventListener('animationend', () => {
