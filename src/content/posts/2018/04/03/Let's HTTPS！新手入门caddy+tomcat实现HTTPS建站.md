@@ -28,7 +28,7 @@ tags: ["Caddy", "tomcat", "HTTPS", "letsencrypt", "nginx"]
 
 - 国内域名可以上阿里云买，不过要主意国内的监管规则，做好实名认证之类的。
 - 不想实名认证，可以在国外买[namecheap](https://www.namecheap.com/ "namecheap")和[godaddy](https://www.godaddy.com/ "godaddy")都是不错的选择。
-- 不想花钱可以去白嫖域名，参见我之前写的[新手练习建站神器-免费域名+免费CDN](/2018/03/02/新手练习建站神器-免费域名+免费CDN/ "新手练习建站神器-免费域名+免费CDN")去[freenom](http://www.freenom.com "freenom")获得免费域名。
+- 不想花钱可以去白嫖域名，参见我之前写的[新手练习建站神器-免费域名+免费CDN](/2018/03/02/新手练习建站神器！免费域名+免费CDN/ "新手练习建站神器-免费域名+免费CDN")去[freenom](http://www.freenom.com "freenom")获得免费域名。
 
 ### 获得证书
 了解了前面的信息之后，就可以知道，想要个人网站使用HTTPS的方式来访问，就要获得有效的安全证书。

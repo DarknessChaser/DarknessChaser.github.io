@@ -23,12 +23,15 @@ import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.ts";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.ts";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.ts";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.ts";
+import { legacyPostRedirects } from "./src/utils/legacy-redirects.ts";
 
 // https://astro.build/config
 export default defineConfig({
 	site: "https://darknesschaser.github.io/",
 	base: "/",
 	trailingSlash: "always",
+	// Old Jekyll-era (and pre-rename) post URLs; see src/utils/legacy-redirects.ts.
+	redirects: legacyPostRedirects("./src/content/posts"),
 	integrations: [
 		tailwind({
 			nesting: true,
