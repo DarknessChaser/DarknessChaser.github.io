@@ -52,7 +52,7 @@ category: 技术文档
 
 ## 部署
 
-GitHub Actions（`.github/workflows/deploy.yml`）：push 到 `master` 自动构建并部署到 GitHub Pages。
+GitHub Actions（`.github/workflows/deploy.yml`）：每个 PR 都会跑 `pnpm check`、Biome 和构建；push 到 `master` 时额外部署到 GitHub Pages。
 
 ## 兼容性说明
 
