@@ -44,50 +44,54 @@ $: if (hue || hue === 0) {
 </div>
 
 
-<style lang="stylus">
-    #display-setting
-      input[type="range"]
-        -webkit-appearance none
-        height 1.5rem
-        background-image var(--color-selection-bar)
-        transition background-image 0.15s ease-in-out
-
-        /* Input Thumb */
-        &::-webkit-slider-thumb
-          -webkit-appearance none
-          height 1rem
-          width 0.5rem
-          border-radius 0.125rem
-          background rgba(255, 255, 255, 0.7)
-          box-shadow none
-          &:hover
-            background rgba(255, 255, 255, 0.8)
-          &:active
-            background rgba(255, 255, 255, 0.6)
-
-        &::-moz-range-thumb
-          -webkit-appearance none
-          height 1rem
-          width 0.5rem
-          border-radius 0.125rem
-          border-width 0
-          background rgba(255, 255, 255, 0.7)
-          box-shadow none
-          &:hover
-            background rgba(255, 255, 255, 0.8)
-          &:active
-            background rgba(255, 255, 255, 0.6)
-
-        &::-ms-thumb
-          -webkit-appearance none
-          height 1rem
-          width 0.5rem
-          border-radius 0.125rem
-          background rgba(255, 255, 255, 0.7)
-          box-shadow none
-          &:hover
-            background rgba(255, 255, 255, 0.8)
-          &:active
-            background rgba(255, 255, 255, 0.6)
-
+<style>
+    #display-setting input[type="range"] {
+        -webkit-appearance: none;
+        height: 1.5rem;
+        background-image: var(--color-selection-bar);
+        transition: background-image 0.15s ease-in-out;
+    }
+    #display-setting input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 1rem;
+        width: 0.5rem;
+        border-radius: 0.125rem;
+        background: rgba(255,255,255,0.7);
+        box-shadow: none;
+    }
+    #display-setting input[type="range"]::-webkit-slider-thumb:hover {
+        background: rgba(255,255,255,0.8);
+    }
+    #display-setting input[type="range"]::-webkit-slider-thumb:active {
+        background: rgba(255,255,255,0.6);
+    }
+    #display-setting input[type="range"]::-moz-range-thumb {
+        -webkit-appearance: none;
+        height: 1rem;
+        width: 0.5rem;
+        border-radius: 0.125rem;
+        border-width: 0;
+        background: rgba(255,255,255,0.7);
+        box-shadow: none;
+    }
+    #display-setting input[type="range"]::-moz-range-thumb:hover {
+        background: rgba(255,255,255,0.8);
+    }
+    #display-setting input[type="range"]::-moz-range-thumb:active {
+        background: rgba(255,255,255,0.6);
+    }
+    #display-setting input[type="range"]::-ms-thumb {
+        -webkit-appearance: none;
+        height: 1rem;
+        width: 0.5rem;
+        border-radius: 0.125rem;
+        background: rgba(255,255,255,0.7);
+        box-shadow: none;
+    }
+    #display-setting input[type="range"]::-ms-thumb:hover {
+        background: rgba(255,255,255,0.8);
+    }
+    #display-setting input[type="range"]::-ms-thumb:active {
+        background: rgba(255,255,255,0.6);
+    }
 </style>

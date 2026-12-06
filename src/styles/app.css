@@ -6,7 +6,12 @@
  * is seen before markdown.css @applies those classes; importing the files
  * individually left the order up to module loading and sometimes failed with
  * "The `link` class does not exist".
+ *
+ * variables.css comes first: it declares the theme custom properties
+ * (--primary, --card-bg, --radius-large, …) that every other stylesheet uses.
  */
+@import "./variables.css";
+@import "./markdown-extend.css";
 @import "./main.css";
 @import "./markdown.css";
 @import "./transition.css";
