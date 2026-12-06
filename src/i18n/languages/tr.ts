@@ -11,6 +11,22 @@ export const tr: Translation = {
 	[Key.notFoundDescription]:
 		"Bu adreste hiçbir şey yok. Bağlantı yanlış yazılmış veya sayfa taşınmış olabilir.",
 
+	[Key.offline]: "Çevrimdışısınız",
+	[Key.offlineDescription]:
+		"Ağ kullanılamıyor ve bu sayfa henüz önbelleğe alınmadı. Çevrimiçi olduğunuzda yeniden deneyin veya aşağıda önbelleğe alınan yazıları okuyun.",
+	[Key.offlineRetry]: "Tekrar dene",
+	[Key.offlineCachedPosts]: "Çevrimdışı okunabilir yazılar",
+	[Key.offlineCachedEmpty]:
+		"Henüz önbelleğe alınmış yazı yok. Çevrimiçi okuduğunuz yazılar otomatik olarak kaydedilir.",
+	[Key.offlineCommentsUnavailable]:
+		"Çevrimdışı modda yorumlar yüklenemez. Bağlandığınızda sayfayı yenileyin.",
+
+	[Key.pwaUpdateTitle]: "Güncelleme mevcut",
+	[Key.pwaUpdateDescription]:
+		"Yeni içerik mevcut. En son sürümü yüklemek için sayfayı yenileyin.",
+	[Key.pwaUpdateRefresh]: "Yenile",
+	[Key.pwaUpdateDismiss]: "Sonra",
+
 	[Key.tags]: "Taglar",
 	[Key.categories]: "Katagoriler",
 	[Key.recentPosts]: "Son Paylaşımlar",

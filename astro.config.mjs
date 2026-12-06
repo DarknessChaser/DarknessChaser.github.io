@@ -4,6 +4,7 @@ import tailwind from "@astrojs/tailwind";
 import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import swup from "@swup/astro";
+import AstroPWA from "@vite-pwa/astro";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
@@ -15,7 +16,7 @@ import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-directives";
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
-import { expressiveCodeConfig } from "./src/config.ts";
+import { expressiveCodeConfig, siteConfig } from "./src/config.ts";
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
@@ -101,6 +102,94 @@ export default defineConfig({
 		}),
         svelte(),
 		sitemap(),
+		AstroPWA({
+			mode: "production",
+			base: "/",
+			scope: "/",
+			registerType: "prompt",
+			injectRegister: false,
+			strategies: "injectManifest",
+			srcDir: "src",
+			filename: "sw.ts",
+			includeAssets: ["favicon.ico", "apple-touch-icon.png"],
+			manifest: {
+				id: "/",
+				name: siteConfig.title,
+				short_name: "漆黑菌",
+				description: siteConfig.subtitle,
+				lang: "zh-CN",
+				start_url: "/",
+				scope: "/",
+				display: "standalone",
+				display_override: ["window-controls-overlay", "standalone"],
+				background_color: "#eaeff5",
+				theme_color: "#eaeff5",
+				categories: ["blog"],
+				icons: [
+					{
+						src: "/pwa/icon-192.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "any",
+					},
+					{
+						src: "/pwa/icon-512.png",
+						sizes: "512x512",
+						type: "image/png",
+						purpose: "any",
+					},
+					{
+						src: "/pwa/icon-maskable-192.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "maskable",
+					},
+					{
+						src: "/pwa/icon-maskable-512.png",
+						sizes: "512x512",
+						type: "image/png",
+						purpose: "maskable",
+					},
+				],
+				shortcuts: [
+					{
+						name: "全部文章",
+						short_name: "文章",
+						url: "/posts/",
+						icons: [
+							{
+								src: "/pwa/icon-192.png",
+								sizes: "192x192",
+								type: "image/png",
+							},
+						],
+					},
+					{
+						name: "关于",
+						short_name: "关于",
+						url: "/about/",
+						icons: [
+							{
+								src: "/pwa/icon-192.png",
+								sizes: "192x192",
+								type: "image/png",
+							},
+						],
+					},
+				],
+			},
+			injectManifest: {
+				globPatterns: [
+					"offline/index.html",
+					"_astro/*.{css,js}",
+					"pwa/icon-192.png",
+				],
+				globIgnores: ["**/sw.js", "**/workbox-*.js"],
+			},
+			devOptions: {
+				enabled: false,
+			},
+		}),
 	],
 	markdown: {
 		remarkPlugins: [

@@ -11,6 +11,22 @@ export const ja: Translation = {
 	[Key.notFoundDescription]:
 		"このアドレスにページはありません。リンクが間違っているか、ページが移動した可能性があります。",
 
+	[Key.offline]: "オフラインです",
+	[Key.offlineDescription]:
+		"ネットワークに接続されておらず、このページはまだキャッシュされていません。再接続後に再試行するか、下のキャッシュ済み記事をご覧ください。",
+	[Key.offlineRetry]: "再試行",
+	[Key.offlineCachedPosts]: "オフラインで読める記事",
+	[Key.offlineCachedEmpty]:
+		"キャッシュ済みの記事はまだありません。オンラインで記事を読むと自動で保存されます。",
+	[Key.offlineCommentsUnavailable]:
+		"オフラインではコメントを読み込めません。オンラインに戻ってから再読み込みしてください。",
+
+	[Key.pwaUpdateTitle]: "新しいバージョンがあります",
+	[Key.pwaUpdateDescription]:
+		"サイトが更新されました。再読み込みすると最新版が表示されます。",
+	[Key.pwaUpdateRefresh]: "今すぐ更新",
+	[Key.pwaUpdateDismiss]: "あとで",
+
 	[Key.tags]: "タグ",
 	[Key.categories]: "カテゴリ",
 	[Key.recentPosts]: "最近の投稿",

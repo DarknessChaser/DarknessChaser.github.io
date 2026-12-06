@@ -11,6 +11,22 @@ export const es: Translation = {
 	[Key.notFoundDescription]:
 		"No hay nada en esta dirección. Puede que el enlace esté mal escrito o que la página se haya movido.",
 
+	[Key.offline]: "Sin conexión",
+	[Key.offlineDescription]:
+		"La red no está disponible y esta página aún no está en caché. Vuelve a intentarlo cuando tengas conexión o lee una entrada guardada abajo.",
+	[Key.offlineRetry]: "Reintentar",
+	[Key.offlineCachedPosts]: "Disponible sin conexión",
+	[Key.offlineCachedEmpty]:
+		"Aún no hay entradas guardadas. Las entradas que visites con conexión se guardarán para leer sin conexión.",
+	[Key.offlineCommentsUnavailable]:
+		"Los comentarios no están disponibles sin conexión. Actualiza cuando recuperes la conexión.",
+
+	[Key.pwaUpdateTitle]: "Actualización disponible",
+	[Key.pwaUpdateDescription]:
+		"Hay contenido nuevo disponible. Actualiza la página para cargar la última versión.",
+	[Key.pwaUpdateRefresh]: "Actualizar",
+	[Key.pwaUpdateDismiss]: "Más tarde",
+
 	[Key.tags]: "Etiquetas",
 	[Key.categories]: "Categorías",
 	[Key.recentPosts]: "Publicaciones recientes",
