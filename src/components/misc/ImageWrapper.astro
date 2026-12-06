@@ -32,17 +32,16 @@ const isLocal = !(
 );
 const isPublic = src.startsWith("/");
 
-// TODO temporary workaround for images dynamic import
+// TODO：图片动态导入的临时解决方案
 // https://github.com/withastro/astro/issues/3373
-// Keep the glob to image files only: globbing all of src/ used to pull
-// stylesheets into the module graph as well, which made the output CSS order
-// (and therefore Tailwind's @apply of custom classes) non-deterministic.
+// glob 只匹配图片文件：此前扫描整个 src/ 目录也会把样式表加入模块依赖图，
+// 导致输出 CSS 的顺序（进而 Tailwind 对自定义类使用 @apply 的结果）不确定。
 const imageModules = import.meta.glob<ImageMetadata>(
 	"../../**/*.{jpg,jpeg,png,gif,webp,avif,svg}",
 	{ import: "default" },
 );
 
-// biome-ignore lint/suspicious/noImplicitAnyLet: <check later>
+// biome-ignore lint/suspicious/noImplicitAnyLet: <之后再检查>
 let img;
 if (isLocal) {
 	const normalizedPath = path

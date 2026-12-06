@@ -19,7 +19,7 @@ function setClickOutsideToClose(panel: string, ignores: string[]) {
 	document.addEventListener("click", (event) => {
 		const panelDom = document.getElementById(panel);
 		const tDom = event.target;
-		if (!(tDom instanceof Node)) return; // Ensure the event target is an HTML Node
+		if (!(tDom instanceof Node)) return; // 确保事件目标是 HTML 节点
 		for (const ig of ignores) {
 			const ie = document.getElementById(ig);
 			if (ie === tDom || ie?.contains(tDom)) {
@@ -52,7 +52,7 @@ function showBanner() {
 	banner.classList.remove("opacity-0", "scale-105");
 }
 
-/* Load settings when entering the site */
+/* 进入网站时加载设置 */
 setTheme(getStoredTheme());
 setHue(getHue());
 initCustomScrollbar();
@@ -65,10 +65,10 @@ window.addEventListener("online", () => {
 
 function setupSwupHooks() {
 	window.swup.hooks.on("link:click", () => {
-		// Remove the delay for the first time page load
+		// 移除首次页面加载时的延迟
 		document.documentElement.style.setProperty("--content-delay", "0ms");
 
-		// prevent elements from overlapping the navbar
+		// 防止元素与导航栏重叠
 		if (!bannerEnabled) {
 			return;
 		}
@@ -86,21 +86,21 @@ function setupSwupHooks() {
 	});
 	window.swup.hooks.on("content:replace", initCustomScrollbar);
 	window.swup.hooks.on("visit:start", (visit: { to: { url: string } }) => {
-		// change banner height immediately when a link is clicked
+		// 点击链接时立即调整横幅高度
 		if (pathsEqual(visit.to.url, url("/"))) {
 			document.body.classList.add("lg:is-home");
 		} else {
 			document.body.classList.remove("lg:is-home");
 		}
 
-		// increase the page height during page transition to prevent the scrolling animation from jumping
+		// 页面转场期间增加页面高度，避免滚动动画跳动
 		document.getElementById("page-height-extend")?.classList.remove("hidden");
 
-		// Hide the TOC while scrolling back to top
+		// 返回顶部时隐藏目录
 		document.getElementById("toc-wrapper")?.classList.add("toc-not-ready");
 	});
 	window.swup.hooks.on("page:view", () => {
-		// hide the temp high element when the transition is done
+		// 转场完成后隐藏临时增高元素
 		document.getElementById("page-height-extend")?.classList.remove("hidden");
 		syncThemeColor(getHue());
 		initOfflinePage();
@@ -109,7 +109,7 @@ function setupSwupHooks() {
 		setTimeout(() => {
 			document.getElementById("page-height-extend")?.classList.add("hidden");
 
-			// Just make the transition looks better
+			// 仅用于让转场效果更自然
 			document.getElementById("toc-wrapper")?.classList.remove("toc-not-ready");
 		}, 200);
 	});
@@ -152,7 +152,7 @@ function scrollFunction() {
 
 	if (!bannerEnabled) return;
 	if (navbar) {
-		const MAIN_PANEL_EXCESS_HEIGHT = MAIN_PANEL_OVERLAPS_BANNER_HEIGHT * 16; // The height the main panel overlaps the banner
+		const MAIN_PANEL_EXCESS_HEIGHT = MAIN_PANEL_OVERLAPS_BANNER_HEIGHT * 16; // 主面板与横幅重叠的高度
 
 		let navbarBannerHeight = BANNER_HEIGHT;
 		if (
@@ -179,7 +179,7 @@ function scrollFunction() {
 window.onscroll = scrollFunction;
 
 window.onresize = () => {
-	// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
+	// 计算 --banner-height-extend；该值必须是 4 的倍数，避免文字模糊
 	let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
 	offset = offset - (offset % 4);
 	document.documentElement.style.setProperty(

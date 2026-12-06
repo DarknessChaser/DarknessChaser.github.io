@@ -12,7 +12,7 @@ export async function getStaticPaths({
 	paginate: PaginateFunction;
 }) {
 	const allBlogPosts = await getSortedPosts();
-	// Pages 2+ live under /page/N/
+	// 第 2 页及后续页面位于 /page/N/ 下。
 	return paginate(allBlogPosts, { pageSize: PAGE_SIZE }).slice(1);
 }
 

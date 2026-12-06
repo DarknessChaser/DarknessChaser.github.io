@@ -1,14 +1,12 @@
-/* Single entry point for the site's stylesheets.
+/* 网站样式表的统一入口。
  *
- * They are @import-ed instead of imported separately from Layout.astro so that
- * postcss-import flattens them into one stylesheet before Tailwind runs. That
- * guarantees main.css (which declares .link, .card-base, .expand-animation, …)
- * is seen before markdown.css @applies those classes; importing the files
- * individually left the order up to module loading and sometimes failed with
- * "The `link` class does not exist".
+ * 这里统一使用 @import，而不是在 Layout.astro 中分别导入，这样 postcss-import
+ * 会在 Tailwind 运行前将它们合并为一个样式表。这可以确保 main.css（其中声明了
+ * .link、.card-base、.expand-animation 等类）先于 markdown.css 使用 @apply，
+ * 避免分别导入时因模块加载顺序不固定而偶尔出现 “The `link` class does not exist”。
  *
- * variables.css comes first: it declares the theme custom properties
- * (--primary, --card-bg, --radius-large, …) that every other stylesheet uses.
+ * variables.css 必须最先导入：它声明了其他样式表共用的主题自定义属性
+ *（--primary、--card-bg、--radius-large 等）。
  */
 @import "./variables.css";
 @import "./markdown-extend.css";

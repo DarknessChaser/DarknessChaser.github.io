@@ -112,7 +112,7 @@ registerRoute(isHtmlPageRequest, async (options) => {
 		const response = await pagesStrategy.handle(options);
 		if (response) return response;
 	} catch {
-		// Network and cache both missed — fall through to offline page.
+		// 网络和缓存均未命中，继续回退到离线页面。
 	}
 
 	const offlineResponse = await matchPrecache(PWA_OFFLINE_URL);
@@ -124,7 +124,7 @@ registerRoute(isHtmlPageRequest, async (options) => {
 	});
 });
 
-// Hashed Astro scripts, styles, and fonts are immutable across builds.
+// 带哈希的 Astro 脚本、样式和字体在不同构建版本间不会变化。
 registerRoute(
 	({ request, url }) =>
 		url.origin === self.location.origin &&
@@ -144,7 +144,7 @@ registerRoute(
 	}),
 );
 
-// Same-origin images (post media, banner, avatar, icons).
+// 同源图片（文章媒体、横幅、头像、图标）。
 registerRoute(
 	({ request, url }) =>
 		url.origin === self.location.origin &&
@@ -164,11 +164,10 @@ registerRoute(
 	}),
 );
 
-// Unhashed Pagefind entrypoints: strip ?ts= query so offline cold-starts match
-// the cached entry and repeated visits never evict real index chunks.
-// Shares PWA_PAGEFIND_CACHE with the hashed-chunk route below on purpose: its
-// ExpirationPlugin only expires entries it wrote itself, so these entrypoints
-// are never evicted and offline search keeps working.
+// 未带哈希的 Pagefind 入口：移除 ?ts= 查询参数，使离线首次启动时能匹配缓存条目，
+// 并避免重复访问时淘汰真正的索引分块。
+// 这里有意与下方带哈希分块的路由共用 PWA_PAGEFIND_CACHE：ExpirationPlugin 只会
+// 清理它自身写入的条目，因此这些入口不会被淘汰，离线搜索也能正常工作。
 registerRoute(
 	({ request, url }) =>
 		url.origin === self.location.origin &&
@@ -184,7 +183,7 @@ registerRoute(
 	}),
 );
 
-// Hashed Pagefind index metadata, shards, and fragments are immutable.
+// 带哈希的 Pagefind 索引元数据、分片和片段不会变化。
 registerRoute(
 	({ request, url }) =>
 		url.origin === self.location.origin &&
@@ -203,8 +202,8 @@ registerRoute(
 	}),
 );
 
-// Navbar probes /pagefind/pagefind.js with HEAD before importing it.
-// Respond 200 offline when the script is already cached so offline search works.
+// 导航栏在导入 /pagefind/pagefind.js 前会先用 HEAD 请求探测该文件。
+// 如果脚本已在缓存中，则离线时返回 200，确保搜索可用。
 registerRoute(
 	({ url }) =>
 		url.origin === self.location.origin &&

@@ -9,29 +9,29 @@ import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
 	title: "漆黑菌的博客",
-	shortTitle: "漆黑菌", // PWA short_name and home-screen label; falls back to title
+	shortTitle: "漆黑菌", // PWA 的短名称和主屏幕标签；未设置时回退为 title
 	subtitle: "人生梦想之一是和叶绿体整合，这样就可以不吃饭了。",
-	lang: "zh_CN", // 'zh_CN' or 'en', see src/i18n/translation.ts
+	lang: "zh_CN", // 可选 'zh_CN' 或 'en'，详见 src/i18n/translation.ts
 	themeColor: {
-		hue: 250, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
-		fixed: false, // Hide the theme color picker for visitors
+		hue: 250, // 主题颜色的默认色相，范围为 0 到 360，例如：红色 0、蓝绿色 200、青色 250、粉色 345
+		fixed: false, // 是否向访客隐藏主题颜色选择器
 	},
 	banner: {
 		enable: true,
-		src: "assets/images/home-bg.jpg", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-		position: "center", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
+		src: "assets/images/home-bg.jpg", // 相对于 /src 目录；若以 '/' 开头，则相对于 /public 目录
+		position: "center", // 对应 object-position，仅支持 'top'、'center'、'bottom'，默认为 'center'
 		credit: {
-			enable: false, // Display the credit text of the banner image
-			text: "", // Credit text to be displayed
-			url: "", // (Optional) URL link to the original artwork or artist's page
+			enable: false, // 是否显示横幅图片的署名
+			text: "", // 要显示的署名文本
+			url: "", // （可选）原作品或作者主页的链接
 		},
 	},
 	toc: {
-		enable: true, // Display the table of contents on the right side of the post
-		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
+		enable: true, // 是否在文章右侧显示目录
+		depth: 2, // 目录中显示的最大标题层级，范围为 1 到 3
 	},
 	favicon: [
-		// "黑" glyph favicons: black for light mode, white for dark mode.
+		// 使用“黑”字形作为网站图标：浅色模式为黑色，深色模式为白色。
 		{ src: "/favicon/favicon-light-32.png", theme: "light", sizes: "32x32" },
 		{ src: "/favicon/favicon-light-128.png", theme: "light", sizes: "128x128" },
 		{ src: "/favicon/favicon-light-180.png", theme: "light", sizes: "180x180" },
@@ -50,14 +50,14 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.About,
 		{
 			name: "GitHub",
-			url: "https://github.com/DarknessChaser", // Internal links should not include the base path, as it is automatically added
-			external: true, // Show an external link icon and will open in a new tab
+			url: "https://github.com/DarknessChaser", // 内部链接不应包含基础路径，因为系统会自动添加
+			external: true, // 显示外部链接图标，并在新标签页中打开
 		},
 	],
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "assets/images/about-my-gentle.jpg", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+	avatar: "assets/images/about-my-gentle.jpg", // 相对于 /src 目录；若以 '/' 开头，则相对于 /public 目录
 	name: "漆黑菌",
 	bio: "人生梦想之一是和叶绿体整合，这样就可以不吃饭了。",
 	links: [
@@ -81,7 +81,7 @@ export const licenseConfig: LicenseConfig = {
 };
 
 export const expressiveCodeConfig: ExpressiveCodeConfig = {
-	// Note: Some styles (such as background color) are being overridden, see the astro.config.mjs file.
-	// Please select a dark theme, as this blog theme currently only supports dark background color
+	// 注意：部分样式（例如背景色）会被覆盖，详见 astro.config.mjs。
+	// 请选择深色主题，因为当前博客主题仅支持深色背景。
 	theme: "github-dark",
 };

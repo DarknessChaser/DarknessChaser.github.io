@@ -9,8 +9,7 @@ export type Translation = {
 
 const defaultTranslation = en;
 
-// The site is Chinese-only; English stays as the fallback for a missing or
-// unknown siteConfig.lang.
+// 网站目前仅提供中文；siteConfig.lang 缺失或无法识别时回退到英文。
 const map: { [key: string]: Translation } = {
 	en: en,
 	zh_cn: zh_CN,

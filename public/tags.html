@@ -6,20 +6,19 @@
 <link rel="canonical" href="/posts/">
 <meta name="robots" content="noindex">
 <!--
-	Why this stub lives in public/ instead of being an Astro page:
+	此占位页为何放在 public/ 中，而不是作为 Astro 页面：
 
-	The old Jekyll site served the tag list at /tags.html. Astro's route for
-	src/pages/posts.astro is /posts/, so it can never produce this exact
-	filename, and anything in public/ is copied to the site root verbatim,
-	which is exactly what a legacy URL needs.
+	旧版 Jekyll 网站通过 /tags.html 提供标签列表。Astro 中
+	src/pages/posts.astro 对应的路由是 /posts/，因此无法生成这个确切的文件名；
+	而 public/ 中的内容会原样复制到站点根目录，正好满足旧 URL 的需求。
 
-	GitHub Pages is static hosting and cannot send a 301, so the redirect is a
-	zero-delay meta refresh plus a plain link. canonical + noindex keep the stub
-	out of search results so only /posts/ gets indexed.
+	GitHub Pages 是静态托管，无法发送 301 重定向，因此这里使用零延迟的 meta refresh
+	和普通链接进行跳转。canonical 和 noindex 可让此占位页不出现在搜索结果中，
+	从而只索引 /posts/。
 -->
 <script>
-	// The legacy Jekyll tags page linked to in-page anchors (#tag); the new
-	// post index filters with ?tag=. Forward whatever we can.
+	// 旧版 Jekyll 标签页使用页内锚点（#tag）；新版文章索引通过 ?tag= 筛选。
+	// 尽可能将旧链接参数转发过去。
 	(function () {
 		var search = location.search || "";
 		var hash = decodeURIComponent(location.hash.replace(/^#/, ""));

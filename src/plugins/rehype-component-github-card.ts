@@ -2,10 +2,10 @@ import type { Element, ElementContent, Properties } from "hast";
 import { h } from "hastscript";
 
 /**
- * Creates a GitHub Card component.
+ * 创建 GitHub 卡片组件。
  *
- * @param properties - The directive's attributes; `repo` must be "owner/repo".
- * @param children - The children elements of the component.
+ * @param properties - 指令属性；`repo` 必须采用 "owner/repo" 格式。
+ * @param children - 组件的子元素。
  */
 export function GithubCardComponent(
 	properties: Properties,
@@ -24,7 +24,7 @@ export function GithubCardComponent(
 			'Invalid repository. ("repo" attributte must be in the format "owner/repo")',
 		);
 
-	const cardUuid = `GC${Math.random().toString(36).slice(-6)}`; // Collisions are not important
+	const cardUuid = `GC${Math.random().toString(36).slice(-6)}`; // 少量重复不会造成影响
 
 	const nAvatar = h(`div#${cardUuid}-avatar`, { class: "gc-avatar" });
 	const nLanguage = h(

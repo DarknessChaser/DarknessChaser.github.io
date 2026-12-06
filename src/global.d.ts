@@ -2,7 +2,7 @@ import type { AstroIntegration } from "@swup/astro";
 
 declare global {
 	interface Window {
-		// type from '@swup/astro' is incorrect
+		// @swup/astro 提供的类型不正确
 		swup: AstroIntegration;
 		pagefind: {
 			search: (query: string) => Promise<{

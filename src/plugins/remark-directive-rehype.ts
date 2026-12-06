@@ -23,7 +23,7 @@ function isDirective(node: Node): node is DirectiveNode {
 export function parseDirectiveNode() {
 	return (tree: Root) => {
 		visit(tree, (visited) => {
-			// Directive nodes are not part of mdast's node union.
+			// 指令节点不属于 mdast 的节点联合类型。
 			const node: Node = visited;
 			if (!isDirective(node)) return;
 
@@ -33,7 +33,7 @@ export function parseDirectiveNode() {
 				| (Node & { data?: { directiveLabel?: boolean } })
 				| undefined;
 			if (firstChild?.data?.directiveLabel) {
-				// Add a flag to the node to indicate that it has a directive label
+				// 添加标记，表示该节点带有指令标签
 				node.attributes["has-directive-label"] = true;
 			}
 			const hast = h(node.name, node.attributes);

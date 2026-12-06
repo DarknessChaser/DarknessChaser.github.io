@@ -1,9 +1,9 @@
-/* Create a new post at src/content/posts/YYYY/MM/DD/<slug>.md
+/* 在 src/content/posts/YYYY/MM/DD/<slug>.md 创建新文章
  *
- * Usage: pnpm new-post <slug> [--date YYYY-MM-DD]
+ * 用法：pnpm new-post <slug> [--date YYYY-MM-DD]
  *
- * The file path is the post's URL (/YYYY/MM/DD/<slug>/), so the slug is kept
- * exactly as typed, including case, CJK characters and punctuation.
+ * 文件路径就是文章的 URL（/YYYY/MM/DD/<slug>/），因此 slug 会按输入原样保留，
+ * 包括大小写、中文字符和标点。
  */
 
 import fs from "node:fs";

@@ -46,7 +46,7 @@ export function applyThemeToDocument(theme: LIGHT_DARK_MODE): void {
 			break;
 	}
 
-	// Set the theme for Expressive Code
+	// 为 Expressive Code 设置主题
 	document.documentElement.setAttribute(
 		"data-theme",
 		expressiveCodeConfig.theme,

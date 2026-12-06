@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 	const toNeighbour = (entry: CollectionEntry<"posts"> | undefined) =>
 		entry && { slug: entry.id, title: entry.data.title };
 
-	// Newest first: "next" is the newer post, "prev" the older one.
+	// 按时间从新到旧排列："next" 指向更新的文章，"prev" 指向更早的文章。
 	const blogEntries = await getSortedPosts();
 	return blogEntries.map((entry, i) => ({
 		params: { slug: entry.id },
@@ -34,8 +34,7 @@ export async function getStaticPaths() {
 const { entry, next, prev } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 
-// Fall back to the first paragraph excerpt when a post has no explicit
-// description so meta tags and JSON-LD are never empty.
+// 文章没有显式简介时，回退使用首段摘要，避免 meta 标签和 JSON-LD 内容为空。
 const description = entry.data.description || remarkPluginFrontmatter.excerpt;
 
 const jsonLd = {
@@ -53,7 +52,7 @@ const jsonLd = {
 	inLanguage: entry.data.lang
 		? entry.data.lang.replace("_", "-")
 		: siteConfig.lang.replace("_", "-"),
-	// TODO include cover image here
+	// TODO：在此处加入封面图片。
 };
 ---
 <MainGridLayout banner={entry.data.image} title={entry.data.title} description={description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
@@ -62,7 +61,7 @@ const jsonLd = {
         <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
             {}
         ]}>
-            <!-- word count and reading time -->
+            <!-- 字数和阅读时间 -->
             <div class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition onload-animation">
                 <div class="flex flex-row items-center">
                     <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2">
@@ -80,7 +79,7 @@ const jsonLd = {
                 </div>
             </div>
 
-            <!-- title -->
+            <!-- 标题 -->
             <div class="relative onload-animation">
                 <div
                     data-pagefind-body data-pagefind-weight="10" data-pagefind-meta="title"
@@ -94,7 +93,7 @@ const jsonLd = {
                 </div>
             </div>
 
-            <!-- metadata -->
+            <!-- 元数据 -->
             <div class="onload-animation">
                 <PostMetadata
                         class="mb-5"
@@ -106,7 +105,7 @@ const jsonLd = {
                 {!entry.data.image && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}
             </div>
 
-            <!-- always show cover as long as it has one -->
+            <!-- 只要有封面图片就始终显示 -->
 
             {entry.data.image &&
                 <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>

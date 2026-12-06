@@ -13,7 +13,7 @@ function joinUrl(...parts: string[]): string {
 }
 
 export function getPostUrlBySlug(slug: string): string {
-	// slugs carry the full date path "YYYY/MM/DD/<title>"
+	// slug 包含完整日期路径："YYYY/MM/DD/<title>"
 	return url(`/${slug}/`);
 }
 

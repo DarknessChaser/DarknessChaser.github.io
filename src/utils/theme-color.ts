@@ -1,7 +1,7 @@
 /**
- * OKLCH lightness/chroma constants matching --page-bg in src/styles/variables.styl.
- * Shared with Layout.astro's inline head script so <meta name="theme-color">
- * stays in sync with both dark mode and the user's custom hue slider.
+ * 与 src/styles/variables.css 中 --page-bg 对应的 OKLCH 明度和色度常量。
+ * 供 Layout.astro 的 head 内联脚本共用，使 <meta name="theme-color">
+ * 与深色模式及用户自定义色相滑块保持同步。
  */
 export const PAGE_BG_LIGHT_L = 0.95;
 export const PAGE_BG_LIGHT_C = 0.01;
@@ -9,7 +9,7 @@ export const PAGE_BG_DARK_L = 0.16;
 export const PAGE_BG_DARK_C = 0.014;
 
 /**
- * Convert OKLCH (L in [0, 1], C >= 0, H in degrees) to sRGB #rrggbb.
+ * 将 OKLCH（L ∈ [0, 1]、C >= 0、H 以度为单位）转换为 sRGB #rrggbb。
  */
 export function oklchToHex(l: number, c: number, h: number): string {
 	const rad = (h * Math.PI) / 180;

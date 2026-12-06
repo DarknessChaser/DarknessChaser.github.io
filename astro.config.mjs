@@ -9,10 +9,10 @@ import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeComponents from "rehype-components"; /* Render the custom directive content */
+import rehypeComponents from "rehype-components"; /* 渲染自定义指令内容 */
 import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
-import remarkDirective from "remark-directive"; /* Handle directives */
+import remarkDirective from "remark-directive"; /* 处理指令 */
 import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-directives";
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
@@ -34,7 +34,7 @@ export default defineConfig({
 	site: "https://darknesschaser.github.io/",
 	base: "/",
 	trailingSlash: "always",
-	// Old Jekyll-era (and pre-rename) post URLs; see src/utils/legacy-redirects.ts.
+	// 旧版 Jekyll 及重命名前的文章 URL；详见 src/utils/legacy-redirects.ts。
 	redirects: legacyPostRedirects("./src/content/posts"),
 	integrations: [
 		tailwind({
@@ -43,8 +43,7 @@ export default defineConfig({
 		swup({
 			theme: false,
 			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
-			// the default value `transition-` cause transition delay
-			// when the Tailwind class `transition-all` is used
+			// 默认值 `transition-` 会在使用 Tailwind 的 `transition-all` 类时造成转场延迟。
 			containers: ["main", "#toc"],
 			smoothScrolling: true,
 			cache: true,
@@ -126,8 +125,7 @@ export default defineConfig({
 				start_url: "/",
 				scope: "/",
 				display: "standalone",
-				// The manifest has no per-color-scheme colors, so the splash screen
-				// always uses the light page background.
+				// manifest 不支持按配色方案分别指定颜色，因此启动画面始终使用浅色页面背景。
 				background_color: pwaThemeColor,
 				theme_color: pwaThemeColor,
 				categories: ["blog"],
@@ -252,7 +250,7 @@ export default defineConfig({
 		build: {
 			rollupOptions: {
 				onwarn(warning, warn) {
-					// temporarily suppress this warning
+					// 暂时忽略此警告
 					if (
 						warning.message.includes("is dynamically imported by") &&
 						warning.message.includes("but also statically imported by")

@@ -1,7 +1,7 @@
 import "overlayscrollbars/overlayscrollbars.css";
 import { OverlayScrollbars } from "overlayscrollbars";
 
-// Wrap a KaTeX block in its own horizontally scrollable container.
+// 将 KaTeX 公式块放入独立的水平滚动容器。
 function processKatexElement(element: HTMLElement) {
 	if (!element.parentNode) return;
 	if (element.hasAttribute("data-scrollbar-initialized")) return;
@@ -29,12 +29,12 @@ export function initCustomScrollbar() {
 	const bodyElement = document.querySelector("body");
 	if (!bodyElement) return;
 	OverlayScrollbars(
-		// docs say that a initialization to the body element would affect native functionality like window.scrollTo
-		// but just leave it here for now
+		// 文档指出，在 body 元素上初始化可能会影响 window.scrollTo 等原生功能。
+		// 暂时仍在此处初始化。
 		{
 			target: bodyElement,
 			cancel: {
-				nativeScrollbarsOverlaid: true, // don't initialize the overlay scrollbar if there is a native one
+				nativeScrollbarsOverlaid: true, // 存在原生滚动条时不初始化覆盖式滚动条
 			},
 		},
 		{
@@ -47,7 +47,7 @@ export function initCustomScrollbar() {
 		},
 	);
 
-	// KaTeX blocks are only wrapped once they come near the viewport.
+	// 只有 KaTeX 公式块接近视口时，才为其创建滚动容器。
 	const katexObserver = new IntersectionObserver(
 		(entries, observer) => {
 			for (const entry of entries) {

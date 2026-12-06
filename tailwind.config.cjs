@@ -10,7 +10,7 @@ const CJK_SANS = [
 
 module.exports = {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue,mjs}"],
-  darkMode: "class", // allows toggling dark mode manually
+  darkMode: "class", // 允许手动切换深色模式
   theme: {
     extend: {
       fontFamily: {
