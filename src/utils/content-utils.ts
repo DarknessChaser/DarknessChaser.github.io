@@ -10,14 +10,15 @@ function getPublishedPosts(): Promise<CollectionEntry<"posts">[]> {
 	});
 }
 
-// Newest first.
+// Newest first. `published` has no time of day, so posts sharing a date are
+// ordered by path to keep the order stable between builds.
 export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 	const allBlogPosts = await getPublishedPosts();
-	return allBlogPosts.sort((a, b) => {
-		const dateA = new Date(a.data.published);
-		const dateB = new Date(b.data.published);
-		return dateA > dateB ? -1 : 1;
-	});
+	return allBlogPosts.sort(
+		(a, b) =>
+			b.data.published.getTime() - a.data.published.getTime() ||
+			a.id.localeCompare(b.id),
+	);
 }
 
 export type PostForList = {
