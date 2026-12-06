@@ -22,6 +22,8 @@ Node 版本由 Volta 固定在 22（见 package.json 的 `volta` 字段）。
 - `src/assets/images` — 页面模板用到的图片（banner、头像），构建时走 Astro 图片优化
 - `design/` — 我自己之前准备的设计素材（背景图、头像原图），留作备用；不参与构建，也不会出现在线上站点
 - `public/favicon` — 明/暗两套「黑」字 favicon
+- `public/pwa` — PWA 标准及自适应（maskable）图标
+- `src/sw.ts` — Workbox Service Worker 源码（构建时编译为 `/sw.js`）
 
 ## 写新文章
 
@@ -53,7 +55,7 @@ category: 技术文档
 
 ## 部署
 
-GitHub Actions（`.github/workflows/deploy.yml`）：每个 PR 都会跑 `pnpm check`、Biome 和构建；push 到 `master` 时额外部署到 GitHub Pages。
+GitHub Actions（`.github/workflows/deploy.yml`）：每个 PR 都会跑 `pnpm check`、Biome 和构建；push 到 `master` 时额外部署到 GitHub Pages（首次部署或迁移仓库时，需在仓库 Settings → Pages → Source 中选择 **GitHub Actions**）。
 
 ## 兼容性说明
 
@@ -62,4 +64,4 @@ GitHub Actions（`.github/workflows/deploy.yml`）：每个 PR 都会跑 `pnpm c
 - `src/utils/legacy-redirects.ts` — 旧文章地址跳转。Jekyll 会把文件名里的空格和全角标点（`！`、`（）`、`“”` 等）替换成 `-`，所以这类文章在旧站的地址与现在不同（例如 `linux学习之路-一` 对应现在的 `linux学习之路（一）`）。构建时按 Jekyll 的规则从文件名推算出旧地址，并通过 Astro `redirects` 生成跳转页；文章改名时，也在这里登记改名前的地址
 - `public/about.html`、`public/tags.html` — 旧页面地址重定向至 `/about/` 与 `/posts/`（支持将 `#tag` 锚点转发为 `?tag=`）
 - `src/pages/feed.xml.ts` — `/feed.xml` 别名，复用 `/rss.xml` 供老 RSS 订阅器继续拉取
-- `public/sw.js` — 旧 Service Worker 退役脚本，用于清除旧版残留缓存并自注销
+- `src/sw.ts`（构建产物 `/sw.js`）— 新版 Workbox Service Worker，会在 `activate` 阶段清理旧 Jekyll 时代遗留的缓存（`precache-v1`、`runtime`）

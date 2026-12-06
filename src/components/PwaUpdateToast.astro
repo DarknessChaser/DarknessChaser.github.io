@@ -1,0 +1,111 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { Icon } from "astro-icon/components";
+---
+
+<div
+	role="status"
+	aria-live="polite"
+	class="fixed bottom-5 right-5 z-[100] w-[calc(100vw-2.5rem)] max-w-[22rem] pointer-events-none"
+>
+	<div
+		id="pwa-update-toast"
+		class="hidden transition-all duration-300 opacity-0 translate-y-2 pointer-events-auto card-base shadow-xl border border-black/10 dark:border-white/10 p-4 flex items-start gap-3"
+	>
+		<div class="w-9 h-9 rounded-lg bg-[var(--btn-regular-bg)] text-[var(--primary)] flex items-center justify-center shrink-0 mt-0.5">
+			<Icon name="material-symbols:system-update-alt-rounded" class="text-[1.25rem]" />
+		</div>
+		<div class="flex-1 min-w-0">
+			<div class="font-bold text-sm text-90 leading-snug">
+				{i18n(I18nKey.pwaUpdateTitle)}
+			</div>
+			<p class="text-xs text-75 mt-1 leading-relaxed">
+				{i18n(I18nKey.pwaUpdateDescription)}
+			</p>
+			<div class="flex items-center gap-2 mt-3">
+				<button
+					type="button"
+					id="pwa-update-refresh"
+					class="btn-regular h-8 px-3 rounded-lg text-xs font-bold active:scale-95"
+				>
+					{i18n(I18nKey.pwaUpdateRefresh)}
+				</button>
+				<button
+					type="button"
+					id="pwa-update-dismiss"
+					class="btn-plain h-8 px-3 rounded-lg text-xs font-medium active:scale-95"
+				>
+					{i18n(I18nKey.pwaUpdateDismiss)}
+				</button>
+			</div>
+		</div>
+		<button
+			type="button"
+			id="pwa-update-close"
+			aria-label={i18n(I18nKey.pwaUpdateDismiss)}
+			class="btn-plain rounded-lg w-7 h-7 shrink-0 text-50 active:scale-90"
+		>
+			<Icon name="material-symbols:close-rounded" class="text-[1.1rem]" />
+		</button>
+	</div>
+</div>
+
+<script>
+	import { registerSW } from "virtual:pwa-register";
+
+	const UPDATE_CHECK_INTERVAL_MS = 30 * 60 * 1000;
+
+	const toast = document.getElementById("pwa-update-toast");
+	const refreshBtn = document.getElementById(
+		"pwa-update-refresh",
+	) as HTMLButtonElement | null;
+	const dismissBtn = document.getElementById("pwa-update-dismiss");
+	const closeBtn = document.getElementById("pwa-update-close");
+
+	let lastUpdateCheck = Date.now();
+
+	const showToast = () => {
+		if (!toast) return;
+		toast.classList.remove("hidden");
+		requestAnimationFrame(() => {
+			toast.classList.remove("opacity-0", "translate-y-2");
+		});
+	};
+
+	const hideToast = () => {
+		if (!toast) return;
+		toast.classList.add("opacity-0", "translate-y-2");
+		setTimeout(() => {
+			toast.classList.add("hidden");
+		}, 300);
+	};
+
+	const updateSW = registerSW({
+		immediate: true,
+		onNeedRefresh() {
+			showToast();
+		},
+		onRegisteredSW(_swUrl, registration) {
+			if (!registration) return;
+
+			const checkForUpdate = () => {
+				if (document.visibilityState !== "visible" || !navigator.onLine) return;
+				const now = Date.now();
+				if (now - lastUpdateCheck < UPDATE_CHECK_INTERVAL_MS) return;
+				lastUpdateCheck = now;
+				registration.update().catch(() => {});
+			};
+
+			document.addEventListener("visibilitychange", checkForUpdate);
+			window.addEventListener("online", checkForUpdate);
+		},
+	});
+
+	refreshBtn?.addEventListener("click", () => {
+		refreshBtn.disabled = true;
+		updateSW(true);
+	});
+	dismissBtn?.addEventListener("click", hideToast);
+	closeBtn?.addEventListener("click", hideToast);
+</script>

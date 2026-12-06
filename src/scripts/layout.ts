@@ -4,7 +4,9 @@ import {
 	BANNER_HEIGHT_HOME,
 	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT,
 } from "@constants/constants";
+import { clearSwupCache, initOfflinePage } from "@utils/offline-posts";
 import { getHue, getStoredTheme, setHue, setTheme } from "@utils/setting-utils";
+import { syncThemeColor } from "@utils/theme-color";
 import { pathsEqual, url } from "@utils/url-utils";
 import { siteConfig } from "@/config";
 import { initCustomScrollbar } from "./scrollbars";
@@ -55,6 +57,11 @@ setTheme(getStoredTheme());
 setHue(getHue());
 initCustomScrollbar();
 showBanner();
+initOfflinePage();
+
+window.addEventListener("online", () => {
+	clearSwupCache();
+});
 
 function setupSwupHooks() {
 	window.swup.hooks.on("link:click", () => {
@@ -95,6 +102,8 @@ function setupSwupHooks() {
 	window.swup.hooks.on("page:view", () => {
 		// hide the temp high element when the transition is done
 		document.getElementById("page-height-extend")?.classList.remove("hidden");
+		syncThemeColor(getHue());
+		initOfflinePage();
 	});
 	window.swup.hooks.on("visit:end", () => {
 		setTimeout(() => {
