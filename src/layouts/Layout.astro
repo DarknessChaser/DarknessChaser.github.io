@@ -19,6 +19,7 @@ import {
 import { defaultFavicons } from "../constants/icon";
 import type { Favicon } from "../types/config";
 import {
+	getPageBgHex,
 	PAGE_BG_DARK_C,
 	PAGE_BG_DARK_L,
 	PAGE_BG_LIGHT_C,
@@ -115,11 +116,11 @@ const bannerOffset =
 
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" id="theme-color-meta" content="#eaeff5" />
+		<meta name="theme-color" id="theme-color-meta" content={getPageBgHex(false, configHue)} />
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-		<meta name="apple-mobile-web-app-title" content={siteConfig.title} />
+		<meta name="apple-mobile-web-app-title" content={siteConfig.shortTitle ?? siteConfig.title} />
 		{pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
 		{favicons.map(favicon => (
 			<link rel="icon"

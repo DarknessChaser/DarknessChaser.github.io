@@ -9,6 +9,7 @@ import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
 	title: "漆黑菌的博客",
+	shortTitle: "漆黑菌", // PWA short_name and home-screen label; falls back to title
 	subtitle: "人生梦想之一是和叶绿体整合，这样就可以不吃饭了。",
 	lang: "zh_CN", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {

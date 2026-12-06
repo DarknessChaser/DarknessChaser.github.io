@@ -166,6 +166,9 @@ registerRoute(
 
 // Unhashed Pagefind entrypoints: strip ?ts= query so offline cold-starts match
 // the cached entry and repeated visits never evict real index chunks.
+// Shares PWA_PAGEFIND_CACHE with the hashed-chunk route below on purpose: its
+// ExpirationPlugin only expires entries it wrote itself, so these entrypoints
+// are never evicted and offline search keeps working.
 registerRoute(
 	({ request, url }) =>
 		url.origin === self.location.origin &&

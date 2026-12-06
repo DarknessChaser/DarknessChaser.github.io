@@ -24,6 +24,9 @@ import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
+import { getPageBgHex } from "./src/utils/theme-color.ts";
+
+const pwaThemeColor = getPageBgHex(false, siteConfig.themeColor.hue);
 
 // https://astro.build/config
 export default defineConfig({
@@ -115,14 +118,16 @@ export default defineConfig({
 			manifest: {
 				id: "/",
 				name: siteConfig.title,
-				short_name: "漆黑菌",
+				short_name: siteConfig.shortTitle ?? siteConfig.title,
 				description: siteConfig.subtitle,
-				lang: "zh-CN",
+				lang: siteConfig.lang.replace("_", "-"),
 				start_url: "/",
 				scope: "/",
 				display: "standalone",
-				background_color: "#eaeff5",
-				theme_color: "#eaeff5",
+				// The manifest has no per-color-scheme colors, so the splash screen
+				// always uses the light page background.
+				background_color: pwaThemeColor,
+				theme_color: pwaThemeColor,
 				categories: ["blog"],
 				icons: [
 					{
