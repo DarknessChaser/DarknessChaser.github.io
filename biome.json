@@ -10,7 +10,7 @@
 		"includes": [
 			"**",
 			"!**/src/**/*.css",
-			"!**/src/public/**/*",
+			"!**/public/**/*",
 			"!**/dist/**/*",
 			"!**/node_modules/**/*"
 		]
