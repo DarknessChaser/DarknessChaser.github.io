@@ -1,0 +1,65 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "@/config";
+
+const title = i18n(I18nKey.offline);
+const description = i18n(I18nKey.offlineDescription);
+const cachedPostsHeading = i18n(I18nKey.offlineCachedPosts);
+const cachedEmptyText = i18n(I18nKey.offlineCachedEmpty);
+const siteTitleSuffix = ` - ${siteConfig.title}`;
+---
+
+<MainGridLayout title={title} description={description}>
+	<div class="flex flex-col gap-4 w-full">
+		<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+			<div class="card-base z-10 px-6 md:px-9 py-10 md:py-12 relative w-full flex flex-col items-center text-center">
+				<div class="w-20 h-20 rounded-2xl bg-[var(--btn-regular-bg)] text-[var(--primary)] flex items-center justify-center mb-4">
+					<Icon name="material-symbols:cloud-off-outline-rounded" class="text-[3rem]" />
+				</div>
+				<h1 class="transition text-2xl font-bold text-90">{title}</h1>
+				<p class="transition text-75 mt-3 max-w-[30rem]">{description}</p>
+				<div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+					<button
+						type="button"
+						id="offline-retry-btn"
+						class="btn-regular h-10 px-5 rounded-lg text-sm font-bold gap-1.5 active:scale-95"
+					>
+						<Icon name="material-symbols:refresh-rounded" class="text-[1.15rem]" />
+						{i18n(I18nKey.offlineRetry)}
+					</button>
+					<a href={url("/")} class="btn-plain h-10 px-5 rounded-lg text-sm font-bold">
+						{i18n(I18nKey.home)}
+					</a>
+					<a href={url("/posts/")} class="btn-plain h-10 px-5 rounded-lg text-sm font-bold">
+						{i18n(I18nKey.allPosts)}
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div
+			id="offline-cached-section"
+			data-site-suffix={siteTitleSuffix}
+			data-empty-text={cachedEmptyText}
+			class="card-base z-10 px-6 md:px-9 py-6 relative w-full"
+		>
+			<div class="flex items-center justify-between gap-2 mb-4">
+				<div class="flex items-center gap-2 font-bold text-lg text-90 relative ml-3 before:w-1 before:h-4 before:rounded-md before:bg-[var(--primary)] before:absolute before:-left-3 before:top-[0.33rem]">
+					<span>{cachedPostsHeading}</span>
+					<span
+						id="offline-cached-count"
+						class="hidden text-xs font-bold px-2 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--btn-content)]"
+					></span>
+				</div>
+			</div>
+
+			<div id="offline-cached-list" class="flex flex-col gap-1">
+				<p class="text-sm text-50 py-2">{cachedEmptyText}</p>
+			</div>
+		</div>
+	</div>
+</MainGridLayout>

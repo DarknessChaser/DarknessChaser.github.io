@@ -7,6 +7,18 @@ enum I18nKey {
 	notFound = "notFound",
 	notFoundDescription = "notFoundDescription",
 
+	offline = "offline",
+	offlineDescription = "offlineDescription",
+	offlineRetry = "offlineRetry",
+	offlineCachedPosts = "offlineCachedPosts",
+	offlineCachedEmpty = "offlineCachedEmpty",
+	offlineCommentsUnavailable = "offlineCommentsUnavailable",
+
+	pwaUpdateTitle = "pwaUpdateTitle",
+	pwaUpdateDescription = "pwaUpdateDescription",
+	pwaUpdateRefresh = "pwaUpdateRefresh",
+	pwaUpdateDismiss = "pwaUpdateDismiss",
+
 	tags = "tags",
 	categories = "categories",
 	recentPosts = "recentPosts",
