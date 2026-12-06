@@ -3,7 +3,6 @@ import "@fontsource-variable/inter/standard.css";
 import "@fontsource-variable/inter/standard-italic.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
-import { profileConfig, siteConfig } from "@/config";
 import {
 	AUTO_MODE,
 	BANNER_HEIGHT,
@@ -13,17 +12,18 @@ import {
 	DEFAULT_THEME,
 	LIGHT_MODE,
 	PAGE_WIDTH,
-} from "../constants/constants";
-import { defaultFavicons } from "../constants/icon";
-import type { Favicon } from "../types/config";
-import { pathsEqual, url } from "../utils/url-utils";
+} from "@constants/constants";
+import { defaultFavicons } from "@constants/icon";
+import { pathsEqual, url } from "@utils/url-utils";
+import { profileConfig, siteConfig } from "@/config";
+import type { Favicon } from "@/types/config";
 import "katex/dist/katex.css";
 
 // Global styles. Imported through a single entry point so the cascade order is
 // deterministic: these stylesheets used to reach the bundle by accident through
 // ImageWrapper's "src/**" image glob, and the order they were applied in
 // depended on module loading.
-import "../styles/app.css";
+import "@/styles/app.css";
 
 interface Props {
 	title?: string;
@@ -201,6 +201,6 @@ const bannerOffset =
 </style>
 
 <script>
-import "../scripts/layout";
-import "../scripts/photoswipe";
+import "@/scripts/layout";
+import "@/scripts/photoswipe";
 </script>

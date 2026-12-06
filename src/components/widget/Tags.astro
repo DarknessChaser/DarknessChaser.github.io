@@ -1,10 +1,10 @@
 ---
 
-import I18nKey from "../../i18n/i18nKey";
-import { i18n } from "../../i18n/translation";
-import { getTagList } from "../../utils/content-utils";
-import { getTagUrl } from "../../utils/url-utils";
-import ButtonTag from "../control/ButtonTag.astro";
+import ButtonTag from "@components/control/ButtonTag.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { getTagList } from "@utils/content-utils";
+import { getTagUrl } from "@utils/url-utils";
 import WidgetLayout from "./WidgetLayout.astro";
 
 const allTags = await getTagList();
