@@ -2,19 +2,19 @@
   "$schema": "https://frontmatter.codes/frontmatter.schema.json",
   "frontMatter.framework.id": "astro",
   "frontMatter.preview.host": "http://localhost:4321",
-  "frontMatter.content.publicFolder": "public",
   "frontMatter.content.pageFolders": [
     {
       "title": "posts",
-      "path": "[[workspace]]/src/content/posts"
+      "path": "[[workspace]]/src/content/posts",
+      "previewPath": "/{{pathToken.relPath}}/",
+      "filePrefix": null,
+      "disableCreation": true
     }
   ],
   "frontMatter.taxonomy.contentTypes": [
     {
       "name": "default",
-      "pageBundle": true,
-      "previewPath": "'blog'",
-      "filePrefix": null,
+      "pageBundle": false,
       "clearEmpty": true,
       "fields": [
         {
@@ -36,6 +36,11 @@
           "isPublishDate": true
         },
         {
+          "title": "updated",
+          "name": "updated",
+          "type": "datetime"
+        },
+        {
           "title": "preview",
           "name": "image",
           "type": "image",
@@ -44,21 +49,22 @@
         {
           "title": "tags",
           "name": "tags",
-          "type": "list"
+          "type": "tags"
         },
         {
           "title": "category",
           "name": "category",
-          "type": "string"
+          "type": "choice",
+          "choices": ["技术文档", "闲谈"]
         },
         {
           "title": "draft",
           "name": "draft",
-          "type": "boolean"
+          "type": "draft"
         },
         {
-          "title": "language",
-          "name": "language",
+          "title": "lang",
+          "name": "lang",
           "type": "string"
         }
       ]
