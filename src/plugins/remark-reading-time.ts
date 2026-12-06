@@ -1,9 +1,12 @@
+import type { Root } from "mdast";
 // biome-ignore lint/suspicious/noShadowRestrictedNames: <toString from mdast-util-to-string>
 import { toString } from "mdast-util-to-string";
 import getReadingTime from "reading-time";
 
+type AstroFile = { data: { astro: { frontmatter: Record<string, unknown> } } };
+
 export function remarkReadingTime() {
-	return (tree, { data }) => {
+	return (tree: Root, { data }: AstroFile) => {
 		const textOnPage = toString(tree);
 		const readingTime = getReadingTime(textOnPage);
 		data.astro.frontmatter.minutes = Math.max(
