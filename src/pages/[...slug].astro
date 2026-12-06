@@ -1,5 +1,5 @@
 ---
-import { render } from "astro:content";
+import { type CollectionEntry, render } from "astro:content";
 import path from "node:path";
 import Comment from "@components/Comment.astro";
 import License from "@components/misc/License.astro";
@@ -17,14 +17,22 @@ import { profileConfig, siteConfig } from "../config";
 import { formatDateToYYYYMMDD } from "../utils/date-utils";
 
 export async function getStaticPaths() {
+	const toNeighbour = (entry: CollectionEntry<"posts"> | undefined) =>
+		entry && { slug: entry.id, title: entry.data.title };
+
+	// Newest first: "next" is the newer post, "prev" the older one.
 	const blogEntries = await getSortedPosts();
-	return blogEntries.map((entry) => ({
+	return blogEntries.map((entry, i) => ({
 		params: { slug: entry.id },
-		props: { entry },
+		props: {
+			entry,
+			next: toNeighbour(blogEntries[i - 1]),
+			prev: toNeighbour(blogEntries[i + 1]),
+		},
 	}));
 }
 
-const { entry } = Astro.props;
+const { entry, next, prev } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 
 // Fall back to the first paragraph excerpt when a post has no explicit
@@ -116,21 +124,21 @@ const jsonLd = {
     </div>
 
     <div class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full">
-        <a href={entry.data.nextSlug ? getPostUrlBySlug(entry.data.nextSlug) : "#"}
-           class:list={["w-full font-bold overflow-hidden active:scale-95", {"pointer-events-none": !entry.data.nextSlug}]}>
-            {entry.data.nextSlug && <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-start gap-4" >
+        <a href={next ? getPostUrlBySlug(next.slug) : "#"}
+           class:list={["w-full font-bold overflow-hidden active:scale-95", {"pointer-events-none": !next}]}>
+            {next && <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-start gap-4" >
                 <Icon name="material-symbols:chevron-left-rounded" class="text-[2rem] text-[var(--primary)]" />
                 <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
-                    {entry.data.nextTitle}
+                    {next.title}
                 </div>
             </div>}
         </a>
 
-        <a href={entry.data.prevSlug ? getPostUrlBySlug(entry.data.prevSlug) : "#"}
-           class:list={["w-full font-bold overflow-hidden active:scale-95", {"pointer-events-none": !entry.data.prevSlug}]}>
-            {entry.data.prevSlug && <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-end gap-4">
+        <a href={prev ? getPostUrlBySlug(prev.slug) : "#"}
+           class:list={["w-full font-bold overflow-hidden active:scale-95", {"pointer-events-none": !prev}]}>
+            {prev && <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-end gap-4">
                 <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
-                    {entry.data.prevTitle}
+                    {prev.title}
                 </div>
                 <Icon name="material-symbols:chevron-right-rounded" class="text-[2rem] text-[var(--primary)]" />
             </div>}
