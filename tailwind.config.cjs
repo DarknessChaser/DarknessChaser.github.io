@@ -15,18 +15,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['"Inter Variable"', ...CJK_SANS, ...defaultTheme.fontFamily.sans],
-        mono: [
-          '"JetBrains Mono Variable"',
-          "ui-monospace",
-          "SFMono-Regular",
-          "Menlo",
-          "Monaco",
-          "Consolas",
-          '"Liberation Mono"',
-          '"Courier New"',
-          ...CJK_SANS,
-          "monospace",
-        ],
+        mono: ["var(--font-mono)"],
       },
     },
   },

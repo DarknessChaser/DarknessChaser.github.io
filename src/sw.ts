@@ -35,6 +35,16 @@ const EXCLUDED_HTML_PATHS = new Set([
 	"/manifest.webmanifest",
 ]);
 
+const PAGEFIND_ENTRY_RE =
+	/^\/pagefind\/(?:pagefind\.js|pagefind-entry\.json|wasm\.[^/]+\.pagefind)$/;
+
+const stripQueryPlugin = {
+	cacheKeyWillBeUsed: async ({ request }: { request: Request }) => {
+		const reqUrl = new URL(request.url);
+		return `${reqUrl.origin}${reqUrl.pathname}`;
+	},
+};
+
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
 
@@ -65,12 +75,7 @@ const pagesStrategy = new NetworkFirst({
 	cacheName: PWA_PAGES_CACHE,
 	networkTimeoutSeconds: 3,
 	plugins: [
-		{
-			cacheKeyWillBeUsed: async ({ request }) => {
-				const reqUrl = new URL(request.url);
-				return `${reqUrl.origin}${reqUrl.pathname}`;
-			},
-		},
+		stripQueryPlugin,
 		new CacheableResponsePlugin({ statuses: [200] }),
 		new ExpirationPlugin({
 			maxEntries: 80,
@@ -110,11 +115,7 @@ registerRoute(isHtmlPageRequest, async (options) => {
 		// Network and cache both missed — fall through to offline page.
 	}
 
-	const offlineResponse =
-		(await matchPrecache(PWA_OFFLINE_URL)) ||
-		(await matchPrecache("offline/")) ||
-		(await matchPrecache("offline/index.html")) ||
-		(await caches.match(PWA_OFFLINE_URL));
+	const offlineResponse = await matchPrecache(PWA_OFFLINE_URL);
 	if (offlineResponse) return offlineResponse;
 
 	return new Response("Offline", {
@@ -163,18 +164,35 @@ registerRoute(
 	}),
 );
 
-// Pagefind search index assets (GET).
+// Unhashed Pagefind entrypoints: strip ?ts= query so offline cold-starts match
+// the cached entry and repeated visits never evict real index chunks.
+registerRoute(
+	({ request, url }) =>
+		url.origin === self.location.origin &&
+		request.method === "GET" &&
+		PAGEFIND_ENTRY_RE.test(url.pathname),
+	new NetworkFirst({
+		cacheName: PWA_PAGEFIND_CACHE,
+		networkTimeoutSeconds: 3,
+		plugins: [
+			stripQueryPlugin,
+			new CacheableResponsePlugin({ statuses: [200] }),
+		],
+	}),
+);
+
+// Hashed Pagefind index metadata, shards, and fragments are immutable.
 registerRoute(
 	({ request, url }) =>
 		url.origin === self.location.origin &&
 		request.method === "GET" &&
 		url.pathname.startsWith("/pagefind/"),
-	new StaleWhileRevalidate({
+	new CacheFirst({
 		cacheName: PWA_PAGEFIND_CACHE,
 		plugins: [
 			new CacheableResponsePlugin({ statuses: [200] }),
 			new ExpirationPlugin({
-				maxEntries: 60,
+				maxEntries: 120,
 				maxAgeSeconds: 14 * 24 * 60 * 60,
 				purgeOnQuotaError: true,
 			}),
@@ -188,12 +206,12 @@ registerRoute(
 	({ url }) =>
 		url.origin === self.location.origin &&
 		url.pathname.startsWith("/pagefind/"),
-	async ({ request }) => {
+	async ({ request, url }) => {
 		try {
 			return await fetch(request);
 		} catch {
 			const cache = await caches.open(PWA_PAGEFIND_CACHE);
-			const cached = await cache.match(request.url);
+			const cached = await cache.match(`${url.origin}${url.pathname}`);
 			if (cached) {
 				return new Response(null, { status: 200 });
 			}

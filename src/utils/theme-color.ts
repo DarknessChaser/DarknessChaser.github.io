@@ -1,7 +1,15 @@
 /**
- * Convert OKLCH (L in [0, 1], C >= 0, H in degrees) to sRGB #rrggbb.
- * Matches --page-bg in src/styles/variables.styl so <meta name="theme-color">
+ * OKLCH lightness/chroma constants matching --page-bg in src/styles/variables.styl.
+ * Shared with Layout.astro's inline head script so <meta name="theme-color">
  * stays in sync with both dark mode and the user's custom hue slider.
+ */
+export const PAGE_BG_LIGHT_L = 0.95;
+export const PAGE_BG_LIGHT_C = 0.01;
+export const PAGE_BG_DARK_L = 0.16;
+export const PAGE_BG_DARK_C = 0.014;
+
+/**
+ * Convert OKLCH (L in [0, 1], C >= 0, H in degrees) to sRGB #rrggbb.
  */
 export function oklchToHex(l: number, c: number, h: number): string {
 	const rad = (h * Math.PI) / 180;
@@ -33,7 +41,9 @@ export function oklchToHex(l: number, c: number, h: number): string {
 }
 
 export function getPageBgHex(isDark: boolean, hue: number): string {
-	return isDark ? oklchToHex(0.16, 0.014, hue) : oklchToHex(0.95, 0.01, hue);
+	return isDark
+		? oklchToHex(PAGE_BG_DARK_L, PAGE_BG_DARK_C, hue)
+		: oklchToHex(PAGE_BG_LIGHT_L, PAGE_BG_LIGHT_C, hue);
 }
 
 export function syncThemeColor(hue: number): void {

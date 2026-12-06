@@ -5,12 +5,14 @@ import { Icon } from "astro-icon/components";
 ---
 
 <div
-	id="pwa-update-toast"
 	role="status"
 	aria-live="polite"
-	class="hidden fixed bottom-5 right-5 z-[100] w-[calc(100vw-2.5rem)] max-w-[22rem] transition-all duration-300 opacity-0 translate-y-2 pointer-events-none"
+	class="fixed bottom-5 right-5 z-[100] w-[calc(100vw-2.5rem)] max-w-[22rem] pointer-events-none"
 >
-	<div class="card-base shadow-xl border border-black/10 dark:border-white/10 p-4 flex items-start gap-3">
+	<div
+		id="pwa-update-toast"
+		class="hidden transition-all duration-300 opacity-0 translate-y-2 pointer-events-auto card-base shadow-xl border border-black/10 dark:border-white/10 p-4 flex items-start gap-3"
+	>
 		<div class="w-9 h-9 rounded-lg bg-[var(--btn-regular-bg)] text-[var(--primary)] flex items-center justify-center shrink-0 mt-0.5">
 			<Icon name="material-symbols:system-update-alt-rounded" class="text-[1.25rem]" />
 		</div>
@@ -62,19 +64,18 @@ import { Icon } from "astro-icon/components";
 	const closeBtn = document.getElementById("pwa-update-close");
 
 	let lastUpdateCheck = Date.now();
-	let swRegistration: ServiceWorkerRegistration | undefined;
 
 	const showToast = () => {
 		if (!toast) return;
 		toast.classList.remove("hidden");
 		requestAnimationFrame(() => {
-			toast.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+			toast.classList.remove("opacity-0", "translate-y-2");
 		});
 	};
 
 	const hideToast = () => {
 		if (!toast) return;
-		toast.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+		toast.classList.add("opacity-0", "translate-y-2");
 		setTimeout(() => {
 			toast.classList.add("hidden");
 		}, 300);
@@ -86,7 +87,6 @@ import { Icon } from "astro-icon/components";
 			showToast();
 		},
 		onRegisteredSW(_swUrl, registration) {
-			swRegistration = registration;
 			if (!registration) return;
 
 			const checkForUpdate = () => {
@@ -108,7 +108,4 @@ import { Icon } from "astro-icon/components";
 	});
 	dismissBtn?.addEventListener("click", hideToast);
 	closeBtn?.addEventListener("click", hideToast);
-
-	// Keep swRegistration referenced to avoid unused warnings if extended later.
-	void swRegistration;
 </script>

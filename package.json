@@ -74,7 +74,6 @@
     "postcss-nesting": "^13.0.2",
     "vite-plugin-pwa": "^1.2.0",
     "workbox-cacheable-response": "^7.4.0",
-    "workbox-core": "^7.4.0",
     "workbox-expiration": "^7.4.0",
     "workbox-precaching": "^7.4.0",
     "workbox-routing": "^7.4.0",

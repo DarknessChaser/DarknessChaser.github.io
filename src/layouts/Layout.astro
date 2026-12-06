@@ -18,6 +18,12 @@ import {
 } from "../constants/constants";
 import { defaultFavicons } from "../constants/icon";
 import type { Favicon } from "../types/config";
+import {
+	PAGE_BG_DARK_C,
+	PAGE_BG_DARK_L,
+	PAGE_BG_LIGHT_C,
+	PAGE_BG_LIGHT_L,
+} from "../utils/theme-color";
 import { pathsEqual, url } from "../utils/url-utils";
 import "katex/dist/katex.css";
 
@@ -107,7 +113,7 @@ const bannerOffset =
 		<meta name="twitter:title" content={pageTitle}>
 		<meta name="twitter:description" content={description || pageTitle}>
 
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" id="theme-color-meta" content="#eaeff5" />
 		<meta name="mobile-web-app-capable" content="yes" />
@@ -125,7 +131,7 @@ const bannerOffset =
 		<link rel="apple-touch-icon" sizes="180x180" href={url('/apple-touch-icon.png')} />
 
 		<!-- Set the theme before the page is rendered to avoid a flash -->
-		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
+		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue, PAGE_BG_LIGHT_L, PAGE_BG_LIGHT_C, PAGE_BG_DARK_L, PAGE_BG_DARK_C}}>
 			// Load the theme from local storage
 			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
 			let isDark = false;
@@ -155,8 +161,8 @@ const bannerOffset =
 			// Sync <meta name="theme-color"> before first paint to match --page-bg
 			const themeMeta = document.getElementById('theme-color-meta');
 			if (themeMeta) {
-				const l = isDark ? 0.16 : 0.95;
-				const c = isDark ? 0.014 : 0.01;
+				const l = isDark ? PAGE_BG_DARK_L : PAGE_BG_LIGHT_L;
+				const c = isDark ? PAGE_BG_DARK_C : PAGE_BG_LIGHT_C;
 				const rad = (hue * Math.PI) / 180;
 				const a = c * Math.cos(rad);
 				const b = c * Math.sin(rad);

@@ -177,9 +177,6 @@ importers:
       workbox-cacheable-response:
         specifier: ^7.4.0
         version: 7.4.1
-      workbox-core:
-        specifier: ^7.4.0
-        version: 7.4.1
       workbox-expiration:
         specifier: ^7.4.0
         version: 7.4.1

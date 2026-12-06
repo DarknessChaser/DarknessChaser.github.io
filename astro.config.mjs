@@ -121,7 +121,6 @@ export default defineConfig({
 				start_url: "/",
 				scope: "/",
 				display: "standalone",
-				display_override: ["window-controls-overlay", "standalone"],
 				background_color: "#eaeff5",
 				theme_color: "#eaeff5",
 				categories: ["blog"],
@@ -193,7 +192,7 @@ export default defineConfig({
 	],
 	markdown: {
 		remarkPlugins: [
-			remarkMath,
+			[remarkMath, { singleDollarTextMath: false }],
 			remarkReadingTime,
 			remarkExcerpt,
 			remarkGithubAdmonitionsToDirectives,
