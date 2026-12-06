@@ -43,7 +43,7 @@ category: 技术文档
 ![截图](./images/screenshot.png)
 ```
 
-或使用 `pnpm new-post <slug>` 生成草稿模板（放在 `src/content/posts/` 根目录，需自行移入日期目录以获得正确 URL）。
+或使用 `pnpm new-post <slug>` 直接在 `src/content/posts/YYYY/MM/DD/` 下生成模板（默认今天，可用 `--date YYYY-MM-DD` 指定日期）。
 
 ## 评论
 
