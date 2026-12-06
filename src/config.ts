@@ -30,7 +30,7 @@ export const siteConfig: SiteConfig = {
 		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
 	},
 	favicon: [
-		// The legacy "黑" glyph: black for light mode, white for dark mode.
+		// "黑" glyph favicons: black for light mode, white for dark mode.
 		{ src: "/favicon/favicon-light-32.png", theme: "light", sizes: "32x32" },
 		{ src: "/favicon/favicon-light-128.png", theme: "light", sizes: "128x128" },
 		{ src: "/favicon/favicon-light-180.png", theme: "light", sizes: "180x180" },

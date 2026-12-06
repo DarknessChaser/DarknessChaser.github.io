@@ -2,7 +2,7 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
 // IMPORTANT: generateId keeps the file path EXACTLY as-is (case, CJK chars,
-// punctuation) so that post URLs stay identical to the legacy Jekyll site:
+// punctuation) so post URLs match the directory structure directly:
 // /YYYY/MM/DD/<filename-slug>/
 const postsCollection = defineCollection({
 	loader: glob({

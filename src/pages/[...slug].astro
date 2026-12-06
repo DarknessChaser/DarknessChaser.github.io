@@ -27,8 +27,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 
-// Most posts have no explicit description; reuse the first paragraph (the
-// same excerpt the post cards show) so meta tags and JSON-LD are never empty.
+// Fall back to the first paragraph excerpt when a post has no explicit
+// description so meta tags and JSON-LD are never empty.
 const description = entry.data.description || remarkPluginFrontmatter.excerpt;
 
 const jsonLd = {

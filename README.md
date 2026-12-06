@@ -15,15 +15,13 @@ Node 版本由 Volta 固定在 22（见 package.json 的 `volta` 字段）。
 
 ## 目录结构
 
-- `src/content/posts/YYYY/MM/DD/<slug>.md` — 文章。文件名路径即最终 URL：`/YYYY/MM/DD/<slug>/`，与旧 Jekyll 站完全一致（大小写、中文、标点均保留）
+- `src/content/posts/YYYY/MM/DD/<slug>.md` — 文章。文件名路径即最终 URL：`/YYYY/MM/DD/<slug>/`（大小写、中文、标点均保留）
 - `src/content/posts/YYYY/MM/DD/images/` — 该日期文章的配图，正文里用相对路径 `./images/xxx.jpg` 引用（构建时自动压缩、加 hash）
 - `src/content/spec/about.md` — 关于页
 - `src/config.ts` — 站点标题、导航、侧栏资料、主题色
 - `src/assets/images` — 页面模板用到的图片（banner、头像），构建时走 Astro 图片优化
 - `design/` — 备用设计素材，不参与构建，也不会出现在线上站点
-- `public/favicon` — 明/暗两套 favicon，源图是旧站的「黑」字图标
-- `scripts/migrate-posts.mjs` — 一次性迁移脚本（Jekyll → Astro，已执行完毕，留档备查）
-- `scripts/audit-urls.mjs` — URL 对账脚本：对比 jekyll-legacy 分支与 dist 的全部文章 URL
+- `public/favicon` — 明/暗两套「黑」字 favicon
 
 ## 写新文章
 
@@ -49,13 +47,8 @@ category: 技术文档
 
 ## 评论
 
-[giscus](https://giscus.app)（GitHub Discussions）。在 `src/components/Comment.astro` 顶部填入 repo / repoId / categoryId 后自动启用。
+[giscus](https://giscus.app)（GitHub Discussions），配置见 `src/components/Comment.astro`。
 
 ## 部署
 
-GitHub Actions（`.github/workflows/deploy.yml`）：push 到 `master` 自动构建并部署。
-仓库 Settings → Pages → Source 需选择 **GitHub Actions**。
-
-## 历史
-
-旧 Jekyll 站（Hux Blog / BY Blog 模板）完整保留在 `jekyll-legacy` 分支。
+GitHub Actions（`.github/workflows/deploy.yml`）：push 到 `master` 自动构建并部署到 GitHub Pages。

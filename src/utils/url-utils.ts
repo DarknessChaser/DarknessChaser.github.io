@@ -13,7 +13,7 @@ function joinUrl(...parts: string[]): string {
 }
 
 export function getPostUrlBySlug(slug: string): string {
-	// slugs carry the full legacy Jekyll path "YYYY/MM/DD/<title>" (see scripts/migrate-posts.mjs)
+	// slugs carry the full date path "YYYY/MM/DD/<title>"
 	return url(`/${slug}/`);
 }
 

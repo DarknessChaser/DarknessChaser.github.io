@@ -16,9 +16,8 @@ function stripInvalidXmlChars(str: string): string {
 	);
 }
 
-// Most posts never got an explicit description, which left the feed's
-// <description> empty and made readers render blank list items. Fall back to
-// the first paragraph of the rendered body, as plain text.
+// Fall back to the first paragraph of the rendered body as plain text when a
+// post omits an explicit description, so feed items are never blank.
 function firstParagraphText(html: string): string {
 	const paragraph = html.match(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/i);
 	if (!paragraph) return "";
