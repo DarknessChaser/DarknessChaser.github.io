@@ -20,7 +20,6 @@ Node 版本由 Volta 固定在 22（见 package.json 的 `volta` 字段）。
 - `src/content/spec/about.md` — 关于页
 - `src/config.ts` — 站点标题、导航、侧栏资料、主题色
 - `src/assets/images` — 页面模板用到的图片（banner、头像），构建时走 Astro 图片优化
-- `design/` — 备用设计素材，不参与构建，也不会出现在线上站点
 - `public/favicon` — 明/暗两套「黑」字 favicon
 
 ## 写新文章
@@ -43,6 +42,8 @@ category: 技术文档
 ![截图](./images/screenshot.png)
 ```
 
+同一天的文章共用一个 `images/` 目录，所以同一天写多篇带图文章时，图片名请带上文章前缀（如 `caddy-1.png`），避免互相覆盖。
+
 或使用 `pnpm new-post <slug>` 直接在 `src/content/posts/YYYY/MM/DD/` 下生成模板（默认今天，可用 `--date YYYY-MM-DD` 指定日期）。
 
 ## 评论
@@ -61,3 +62,5 @@ GitHub Actions（`.github/workflows/deploy.yml`）：push 到 `master` 自动构
 - `public/about.html`、`public/tags.html` — 旧页面地址重定向至 `/about/` 与 `/posts/`（支持将 `#tag` 锚点转发为 `?tag=`）
 - `src/pages/feed.xml.ts` — `/feed.xml` 别名，复用 `/rss.xml` 供老 RSS 订阅器继续拉取
 - `public/sw.js` — 旧 Service Worker 退役脚本，用于清除旧版残留缓存并自注销
+
+旧版设计素材（`design/` 目录下的背景图和头像原图）已移出仓库，需要时可从历史提交取回：`git checkout 2b1fa56 -- design`。
